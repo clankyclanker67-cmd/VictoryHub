@@ -1,0 +1,22 @@
+{
+  "remote": "",
+  "updatedAt": "2026-11-27",
+  "buyUrl": "https://www.rockstargames.com/fr/VI",
+  "patchNotesUrl": "https://support.rockstargames.com/",
+  "steps": [
+    { "id": "trailer", "label": "Bande-annonce", "status": "done", "date": "2023-12-05", "note": "Trailer 1 (déc. 2023), Trailer 2 (mai 2025), trailer de lancement (15 oct. 2026)." },
+    { "id": "console", "label": "Sortie console", "status": "done", "date": "2026-11-19", "note": "Disponible sur PS5 et Xbox Series X|S." },
+    { "id": "pc-announce", "label": "Annonce PC", "status": "current", "date": null, "note": "Rockstar n'a pas encore annoncé la version PC." },
+    { "id": "pc-release", "label": "Sortie PC", "status": "todo", "date": null, "note": "Achète le jeu dès sa sortie sur PC." },
+    { "id": "online", "label": "GTA Online", "status": "todo", "date": null, "note": "Mode en ligne de GTA VI." }
+  ],
+  "news": [
+    { "date": "2026-11-23", "title": "Grand Theft Auto VI: The Album (Deluxe Edition)", "kind": "Musique" },
+    { "date": "2026-11-20", "title": "Grand Theft Auto VI: The Album disponible", "kind": "Musique" },
+    { "date": "2026-11-19", "title": "Grand Theft Auto VI est maintenant disponible", "kind": "Sortie" },
+    { "date": "2026-10-15", "title": "Bande-annonce de lancement", "kind": "Trailer" },
+    { "date": "2025-05-06", "title": "Bande-annonce 2", "kind": "Trailer" },
+    { "date": "2023-12-05", "title": "Bande-annonce 1", "kind": "Trailer" }
+  ],
+  "patches": []
+}

@@ -1,0 +1,133 @@
+{
+  "commonEnv": {
+    "VICTORY_DYNAMIC_SLOTS": "524288",
+    "VICTORY_CARD_BUFFERS_MIN_MB": "1",
+    "VICTORY_CARD_BUFFERS_MB": "1536",
+    "VICTORY_PIPELINE_WAIT_MS": "10000",
+    "VICTORY_TEXTURE_NO_WAIT": "1",
+    "VICTORY_RELAY": "2",
+    "VICTORY_CARD_STEPS": "2",
+    "VICTORY_WIDE_BACK": "1",
+    "VICTORY_CARD_REHASH_RUNS": "1",
+    "VICTORY_JOIN_COPIES": "1",
+    "VICTORY_INDIRECT_WINDOW": "1",
+    "VICTORY_RELAY_COPY": "1",
+    "VICTORY_INDIRECT_BATCH": "2",
+    "VICTORY_MAP_THREADS": "1",
+    "VICTORY_TITLE_PRIORITIES": "0",
+    "VICTORY_CARD_AWAKE": "1",
+    "VICTORY_SHOW_AFTER": "1",
+    "VICTORY_AMBIENT": "0.8",
+    "VICTORY_D3D12_DRED": "light",
+    "VICTORY_SKIP_PIPELINES": "none",
+    "VICTORY_THIN": "1",
+    "VICTORY_JOIN_PARTS": "8",
+    "VICTORY_UPLOAD_AHEAD": "1",
+    "VICTORY_AMBIENT_AIR": "1.5",
+    "VICTORY_AMBIENT_MOST": "2",
+    "VICTORY_NAN_SCRUB": "1",
+    "VICTORY_BVH_MISS": "1"
+  },
+  "presets": [
+    {
+      "id": "series-s-perf",
+      "label": "SERIES S - PERFORMANCE",
+      "console": "series-s",
+      "scale": 0.5,
+      "env": { "VICTORY_COMPOSE": "1", "VICTORY_OWN_UPSCALER": "1", "VICTORY_RENDER_SCALE": "0.5" },
+      "smoothMotion": true,
+      "image": "assets/preset-1.jpg",
+      "fpsHint": "~18-22 fps (540p, config README)",
+      "warning": null
+    },
+    {
+      "id": "series-s-med",
+      "label": "SERIES S - MEDIUM",
+      "console": "series-s",
+      "scale": 0.6667,
+      "env": { "VICTORY_COMPOSE": "1", "VICTORY_OWN_UPSCALER": "1", "VICTORY_RENDER_SCALE": "0.6667" },
+      "smoothMotion": true,
+      "image": "assets/preset-2.jpg",
+      "fpsHint": "720p (à benchmarker)",
+      "warning": null
+    },
+    {
+      "id": "series-s-console",
+      "label": "SERIES S - CONSOLE",
+      "console": "series-s",
+      "scale": null,
+      "env": { "VICTORY_COMPOSE": "1" },
+      "smoothMotion": false,
+      "image": "assets/preset-3.jpg",
+      "fpsHint": "1080p natif propre, plus lent",
+      "warning": null
+    },
+    {
+      "id": "series-x-perf",
+      "label": "SERIES X - PERFORMANCE",
+      "console": "series-x",
+      "scale": 0.5,
+      "env": { "VICTORY_OWN_UPSCALER": "1", "VICTORY_RENDER_SCALE": "0.5" },
+      "smoothMotion": true,
+      "image": "assets/preset-4.jpg",
+      "fpsHint": "~7+ fps (1080p)",
+      "warning": null
+    },
+    {
+      "id": "series-x-med",
+      "label": "SERIES X - MEDIUM",
+      "console": "series-x",
+      "scale": 0.6667,
+      "env": { "VICTORY_OWN_UPSCALER": "1", "VICTORY_RENDER_SCALE": "0.6667" },
+      "smoothMotion": true,
+      "image": "assets/preset-1.jpg",
+      "fpsHint": "1440p (à benchmarker)",
+      "warning": null
+    },
+    {
+      "id": "series-x-console",
+      "label": "SERIES X - CONSOLE",
+      "console": "series-x",
+      "scale": null,
+      "env": {},
+      "smoothMotion": false,
+      "image": "assets/preset-2.jpg",
+      "fpsHint": "~6 fps, image 4K-class",
+      "warning": null
+    },
+    {
+      "id": "ultra-perf",
+      "label": "ULTRA PERFORMANCE",
+      "console": "series-s",
+      "scale": 0.4444,
+      "env": { "VICTORY_COMPOSE": "1", "VICTORY_OWN_UPSCALER": "1", "VICTORY_RENDER_SCALE": "0.4444" },
+      "smoothMotion": true,
+      "image": "assets/preset-3.jpg",
+      "fpsHint": "480p, fps max, image très floue",
+      "warning": null
+    },
+    {
+      "id": "max-graphics",
+      "label": "MAXIMUM GRAPHICS",
+      "console": "series-x",
+      "scale": null,
+      "env": { "VICTORY_RELAY": "1", "VICTORY_CARD_STEPS": "0", "VICTORY_TEXTURE_NO_WAIT": "0" },
+      "smoothMotion": false,
+      "image": "assets/preset-4.jpg",
+      "fpsHint": "Qualité max (-Quality), très lent",
+      "warning": "Très lent, mode Qualité (BVH_MISS=1 gardé pour éviter le crash NVIDIA)"
+    },
+    {
+      "id": "custom",
+      "label": "CUSTOM SETTINGS",
+      "console": "series-s",
+      "scale": 0.5,
+      "env": { "VICTORY_COMPOSE": "1", "VICTORY_OWN_UPSCALER": "1", "VICTORY_RENDER_SCALE": "0.5" },
+      "smoothMotion": true,
+      "image": "assets/bg.jpg",
+      "fpsHint": "Éditeur libre",
+      "warning": null,
+      "isCustom": true
+    }
+  ]
+}
