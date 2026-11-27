@@ -1,7 +1,7 @@
 {
   "name": "victory-hub",
-  "version": "1.0.0",
-  "description": "Launcher Electron pour les forks de VIctory (Xbox Series compatibility layer)",
+  "version": "1.1.0",
+  "description": "Launcher for VIctory forks (GTA VI on PC)",
   "main": "main.js",
   "scripts": {
     "start": "electron .",
@@ -9,7 +9,8 @@
   },
   "devDependencies": {
     "electron": "^35.0.0",
-    "electron-builder": "^26.0.12"
+    "electron-builder": "^26.0.12",
+    "resedit": "^2.0.3"
   },
   "build": {
     "appId": "com.victoryhub.app",
@@ -23,7 +24,9 @@
       "presets.json",
       "tracker.json",
       "renderer/**/*",
-      "assets/**/*"
+      "assets/**/*",
+      "!assets/readme-banner.jpg",
+      "!assets/icon.png"
     ],
     "extraResources": [
       {
@@ -35,13 +38,22 @@
       "target": [
         "nsis",
         "portable"
-      ]
+      ],
+      "icon": "assets/icon.ico",
+      "signAndEditExecutable": false
     },
     "nsis": {
       "oneClick": true,
       "perMachine": false,
       "createDesktopShortcut": true,
-      "createStartMenuShortcut": true
+      "createStartMenuShortcut": true,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico"
+    },
+    "afterPack": "build/afterPack.js",
+    "portable": {
+      "artifactName": "Victory Hub ${version}.exe"
     }
-  }
+  },
+  "author": "UFStudios"
 }

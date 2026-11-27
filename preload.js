@@ -15,6 +15,10 @@ contextBridge.exposeInMainWorld('victoryHub', {
   sysInfo: () => ipcRenderer.invoke('sys:info'),
   gameStatus: () => ipcRenderer.invoke('game:status'),
   killGame: () => ipcRenderer.invoke('game:kill'),
+  stateCached: () => ipcRenderer.invoke('state:cached'),
+  getSuggestions: (opts) => ipcRenderer.invoke('suggest:get', opts),
+  ready: () => ipcRenderer.send('app:ready'),
+  rpc: (kind, info) => ipcRenderer.invoke('rpc:set', kind, info),
   onLog: (cb) => {
     const listener = (_, payload) => cb(payload);
     ipcRenderer.on('ps:log', listener);

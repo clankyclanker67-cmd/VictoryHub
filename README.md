@@ -1,99 +1,100 @@
-# Victory Hub
+<p align="center">
+  <img src="assets/readme-banner.jpg" alt="Victory Hub" width="100%" />
+</p>
 
-Launcher Windows (Electron) pour les forks **VIctory**, la couche de compatibilité qui fait tourner la version Xbox Series de Grand Theft Auto VI sur PC.
-Le launcher est une façade : tout le travail (clonage, compilation, shaders, lancement) est fait par `engine/victory-launcher.ps1`.
+<p align="center">
+  <b>Windows launcher for the VIctory forks — Grand Theft Auto VI on PC.</b><br />
+  English · Français
+</p>
 
-> **Victory Hub ne fournit pas le jeu.** Achète Grand Theft Auto VI le jour de sa sortie sur PC pour rester dans la légalité, et utilise uniquement une copie que tu possèdes. Projet non affilié à Rockstar Games ni à Take-Two.
+---
 
-## Télécharger
+> **Victory Hub does not provide the game.** Please buy Grand Theft Auto VI on release day to stay within the law, and only use a copy you own. Not affiliated with Rockstar Games or Take-Two.
 
-`dist/Victory Hub 1.0.0.exe` : version portable, un seul fichier, rien à installer.
+Victory Hub is an Electron front-end. All the heavy lifting (clone, build, shaders, launch) is done by `engine/victory-launcher.ps1`.
 
-Prérequis pour compiler un fork VIctory : **Git**, **Rust (cargo)** et **MSVC Build Tools**. Leur état est affiché dans la page Versions.
+## Download
 
-## Premier lancement
+`dist/Victory Hub 1.1.0.exe` — portable, single file, nothing to install.
 
-1. Écran de chargement, puis rappel légal (affiché à chaque lancement).
-2. **Dossier du jeu** : détection automatique de `game_scarlett_master.exe` (XboxGames, Games, Jeux, Rockstar Games, Steam, Epic, Téléchargements, Bureau, Documents) ou choix manuel.
-3. **Versions VIctory** : recherche des dossiers déjà compilés (`Cargo.toml`) et import en un clic.
-4. **Preset** : choix de la qualité graphique.
+Building a VIctory fork needs **Git**, **Rust (cargo)** and **MSVC Build Tools**. The Versions page shows their status.
 
-L'assistant peut être relancé depuis Paramètres.
+## Features
 
-## Pages
-
-| Page | Contenu |
-|---|---|
-| Accueil | Carrousel, bouton Jouer contextuel, état (version, dossier, shaders, prérequis), presets |
-| Presets | Choix du preset en un clic, Custom Settings |
-| Versions | Installer depuis GitHub, détecter sur le PC, shaders, mise à jour, désinstallation |
-| Suivi PC | Avancement Rockstar (bande-annonce → sortie console → annonce PC → sortie PC → GTA Online), actus, correctifs |
-| Portwatch | portwatch-vi.xyz intégré |
-| Journal | Sortie complète du moteur |
-| Paramètres | Dossier du jeu, exécutable, dossier Hub |
+- **Instant start**: a small loading window shows up right away; the main window opens on the last known state, then refreshes in the background.
+- **Integrated title bar**: no Windows title bar, the app's top bar is draggable and the native buttons sit on top of it.
+- **English by default, French available** (Settings → Language, or the EN/FR switch of the setup assistant).
+- **Setup assistant on first launch**: game folder (auto-detects `game_scarlett_master.exe`), already-built VIctory folders to import, recommended version for your GPU, preset.
+- **Suggestions read from [PortWatch](https://portwatch-vi.xyz/)**:
+  - *PortWatch top 3*: the projects closest to playable, scored like the site does;
+  - *Popular forks*: the 3 most-starred forks (over 5 stars) of each of those 3 projects;
+  - *GitHub search*: most-starred repositories for `victory language:rust` (editable in Settings, one search per line);
+  - *Suggested preset*: from the fps PortWatch measured for your version, or for the best project matching your GPU.
+- **Loading screen** while the game starts, then an **in-game screen**: FPS, ms/frame, draws/s, draws/frame and an fps graph (read from the VIctory window caption and engine log), preset, GPU, CPU, game memory, free RAM, play time, and a **Close the game** button.
+- **Discord Rich Presence**: *Launching GTA VI in Victory Hub !* then *Playing GTA VI* with play time, under the official Grand Theft Auto VI Discord app (real name and icon). Can be turned off in Settings.
+- **PC tracker**: trailer → console release → PC announcement → PC release → GTA Online, news and Rockstar fixes (`tracker.json`).
+- **PortWatch** embedded in the app.
+- Legal reminder on every launch.
 
 ## Presets
 
-Un preset règle :
-- **la console émulée** : Series S (1080p) ou Series X (4K). Series S est bien plus léger ;
-- **l'échelle de rendu** : plus basse = plus de fps, image plus floue ;
-- **Smooth Motion** : images interpolées pour plus de fluidité.
+A preset sets:
+- **the emulated console**: Series S (1080p) or Series X (4K). Series S is much lighter;
+- **the render scale**: lower = more fps, blurrier image;
+- **Smooth Motion**: interpolated frames for smoother motion.
 
-Les presets et les variables d'environnement communes sont dans `presets.json`. *Custom Settings* permet de tout régler soi-même (variables libres au format `K=V;K=V`).
+Presets live in `presets.json` (`fpsHint` / `warning` accept `{ "en": "…", "fr": "…" }`). *Custom Settings* lets you set everything yourself (`K=V;K=V` free variables).
 
-## En jeu
-
-Dès que `victory.exe` / `victory_sm.exe` tourne, le launcher passe sur l'écran **En jeu** : temps de jeu, preset, console, échelle, Smooth Motion, GPU, CPU, mémoire du jeu (rafraîchie toutes les 2 s), RAM libre, version et dossier. Le bouton **Fermer le jeu** termine les process du jeu.
-
-Si le jeu ne démarre pas, l'écran de chargement passe en erreur avec un accès direct au journal.
-
-## Suivi PC (`tracker.json`)
-
-Toutes les données de la page Suivi PC sont dans `tracker.json` :
+## PC tracker (`tracker.json`)
 
 ```json
 {
   "remote": "",
   "updatedAt": "2026-11-27",
-  "buyUrl": "https://www.rockstargames.com/fr/VI",
+  "buyUrl": "https://www.rockstargames.com/VI",
   "patchNotesUrl": "https://support.rockstargames.com/",
-  "steps":   [{ "id": "pc-release", "label": "Sortie PC", "status": "todo", "date": null, "note": "" }],
-  "news":    [{ "date": "2026-11-19", "title": "…", "kind": "Sortie" }],
-  "patches": [{ "date": "2026-12-01", "version": "1.01", "title": "…", "notes": ["…"] }]
+  "steps":   [{ "id": "pc-release", "label": { "en": "PC release", "fr": "Sortie PC" }, "status": "todo", "date": null, "note": { "en": "", "fr": "" } }],
+  "news":    [{ "date": "2026-11-19", "title": { "en": "…", "fr": "…" }, "kind": { "en": "Release", "fr": "Sortie" } }],
+  "patches": [{ "date": "2026-12-01", "version": "1.01", "title": { "en": "…", "fr": "…" }, "notes": { "en": ["…"], "fr": ["…"] } }]
 }
 ```
 
-- `status` : `done`, `current` ou `todo`.
-- `kind` (icône) : `Trailer`, `Musique`, `Sortie`, `Patch`, `PC`.
-- Le bouton **Acheter sur PC** s'active quand l'étape `pc-release` passe en `done`.
-- **Mise à jour sans recompiler** : héberge un `tracker.json` en ligne et mets son URL HTTPS dans `remote`. Le launcher le récupère au démarrage et retombe sur la version locale en cas d'échec.
+- `status`: `done`, `current` or `todo`. **Buy on PC** turns on when `pc-release` is `done`.
+- `kind` sets the icon: `Trailer`, `Music`, `Release`, `Patch`, `PC`.
+- **Update without rebuilding**: host a `tracker.json` and put its HTTPS URL in `remote`. The launcher fetches it at startup and falls back to the local copy.
 
-## Développement
+## Development
 
 ```bash
 npm install
-npm start          # lancer en dev
-npm run dist       # installeur NSIS + version portable dans dist/
+npm start                                   # dev
+npx electron-builder --win portable --x64   # portable exe in dist/
+npm run dist                                # installer + portable (on Windows)
 ```
 
-Ouvrir `renderer/index.html` dans un navigateur (via un serveur local) charge des données factices : pratique pour travailler l'UI sans Electron. Ajouter `?first=1` simule le premier lancement.
+The exe icon and version info are written by `build/afterPack.js` (resedit), so the portable build also works from Linux or macOS. The NSIS installer still needs Windows (or wine).
 
-Pour une icône d'exe personnalisée, ajouter `"icon": "assets/icon.ico"` dans `build.win` (le build depuis Linux ne l'applique pas, il faut compiler sous Windows).
+Opening `renderer/index.html` through a local server (e.g. `python -m http.server`) runs the UI on mock data from `dev/`. Add `?first=1` for the first-launch flow, `?lang=fr` for French.
 
-## Structure
+To add a language: copy the `en` block of `renderer/i18n.js`, translate it, and add it to the `cfg-lang` select.
+
+## Layout
 
 ```
-main.js                  process principal : IPC, PowerShell, détection jeu/versions, état du jeu
-preload.js               API exposée au renderer (window.victoryHub)
-presets.json             presets graphiques
-tracker.json             données du suivi PC
+main.js                  main process: IPC, PowerShell, detection, game status, suggestions, Discord RPC
+preload.js               API exposed to the renderer (window.victoryHub)
+presets.json             graphics presets
+tracker.json             PC tracker data
+build/afterPack.js       exe icon + version info
 renderer/
-  index.html             pages, dialogues, chargement, onboarding, écran en jeu
+  index.html             pages, dialogs, onboarding, loading and in-game screens
+  i18n.js                translations (en, fr)
+  app.js                 UI logic (+ browser mock)
   theme.css              styles
-  app.js                 logique UI (+ mock navigateur)
-  splash.html            splash de démarrage
-engine/victory-launcher.ps1   moteur (install, launch, shaders, update, uninstall, import, state)
-assets/                  logo et illustrations
+  splash.html            instant loading window
+engine/victory-launcher.ps1   engine (install, launch, shaders, update, uninstall, import, state)
+assets/                  VH logo, icons, illustrations
+dev/                     mock data for UI work (not packaged)
 ```
 
-Le config utilisateur est stocké dans `%APPDATA%\victory-hub\config.json`.
+User data lives in `%APPDATA%\victory-hub\` (`config.json`, state and suggestion caches).

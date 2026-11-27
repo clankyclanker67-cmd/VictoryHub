@@ -34,10 +34,17 @@
       "label": "SERIES S - PERFORMANCE",
       "console": "series-s",
       "scale": 0.5,
-      "env": { "VICTORY_COMPOSE": "1", "VICTORY_OWN_UPSCALER": "1", "VICTORY_RENDER_SCALE": "0.5" },
+      "env": {
+        "VICTORY_COMPOSE": "1",
+        "VICTORY_OWN_UPSCALER": "1",
+        "VICTORY_RENDER_SCALE": "0.5"
+      },
       "smoothMotion": true,
       "image": "assets/preset-1.jpg",
-      "fpsHint": "~18-22 fps (540p, config README)",
+      "fpsHint": {
+        "en": "~18-22 fps (540p, README config)",
+        "fr": "~18-22 fps (540p, config README)"
+      },
       "warning": null
     },
     {
@@ -45,10 +52,17 @@
       "label": "SERIES S - MEDIUM",
       "console": "series-s",
       "scale": 0.6667,
-      "env": { "VICTORY_COMPOSE": "1", "VICTORY_OWN_UPSCALER": "1", "VICTORY_RENDER_SCALE": "0.6667" },
+      "env": {
+        "VICTORY_COMPOSE": "1",
+        "VICTORY_OWN_UPSCALER": "1",
+        "VICTORY_RENDER_SCALE": "0.6667"
+      },
       "smoothMotion": true,
       "image": "assets/preset-2.jpg",
-      "fpsHint": "720p (à benchmarker)",
+      "fpsHint": {
+        "en": "720p (to benchmark)",
+        "fr": "720p (à benchmarker)"
+      },
       "warning": null
     },
     {
@@ -56,10 +70,15 @@
       "label": "SERIES S - CONSOLE",
       "console": "series-s",
       "scale": null,
-      "env": { "VICTORY_COMPOSE": "1" },
+      "env": {
+        "VICTORY_COMPOSE": "1"
+      },
       "smoothMotion": false,
       "image": "assets/preset-3.jpg",
-      "fpsHint": "1080p natif propre, plus lent",
+      "fpsHint": {
+        "en": "Clean native 1080p, slower",
+        "fr": "1080p natif propre, plus lent"
+      },
       "warning": null
     },
     {
@@ -67,10 +86,16 @@
       "label": "SERIES X - PERFORMANCE",
       "console": "series-x",
       "scale": 0.5,
-      "env": { "VICTORY_OWN_UPSCALER": "1", "VICTORY_RENDER_SCALE": "0.5" },
+      "env": {
+        "VICTORY_OWN_UPSCALER": "1",
+        "VICTORY_RENDER_SCALE": "0.5"
+      },
       "smoothMotion": true,
       "image": "assets/preset-4.jpg",
-      "fpsHint": "~7+ fps (1080p)",
+      "fpsHint": {
+        "en": "~7+ fps (1080p)",
+        "fr": "~7+ fps (1080p)"
+      },
       "warning": null
     },
     {
@@ -78,10 +103,16 @@
       "label": "SERIES X - MEDIUM",
       "console": "series-x",
       "scale": 0.6667,
-      "env": { "VICTORY_OWN_UPSCALER": "1", "VICTORY_RENDER_SCALE": "0.6667" },
+      "env": {
+        "VICTORY_OWN_UPSCALER": "1",
+        "VICTORY_RENDER_SCALE": "0.6667"
+      },
       "smoothMotion": true,
       "image": "assets/preset-1.jpg",
-      "fpsHint": "1440p (à benchmarker)",
+      "fpsHint": {
+        "en": "1440p (to benchmark)",
+        "fr": "1440p (à benchmarker)"
+      },
       "warning": null
     },
     {
@@ -92,7 +123,10 @@
       "env": {},
       "smoothMotion": false,
       "image": "assets/preset-2.jpg",
-      "fpsHint": "~6 fps, image 4K-class",
+      "fpsHint": {
+        "en": "~6 fps, 4K-class image",
+        "fr": "~6 fps, image 4K-class"
+      },
       "warning": null
     },
     {
@@ -100,10 +134,17 @@
       "label": "ULTRA PERFORMANCE",
       "console": "series-s",
       "scale": 0.4444,
-      "env": { "VICTORY_COMPOSE": "1", "VICTORY_OWN_UPSCALER": "1", "VICTORY_RENDER_SCALE": "0.4444" },
+      "env": {
+        "VICTORY_COMPOSE": "1",
+        "VICTORY_OWN_UPSCALER": "1",
+        "VICTORY_RENDER_SCALE": "0.4444"
+      },
       "smoothMotion": true,
       "image": "assets/preset-3.jpg",
-      "fpsHint": "480p, fps max, image très floue",
+      "fpsHint": {
+        "en": "480p, max fps, very blurry image",
+        "fr": "480p, fps max, image très floue"
+      },
       "warning": null
     },
     {
@@ -111,21 +152,38 @@
       "label": "MAXIMUM GRAPHICS",
       "console": "series-x",
       "scale": null,
-      "env": { "VICTORY_RELAY": "1", "VICTORY_CARD_STEPS": "0", "VICTORY_TEXTURE_NO_WAIT": "0" },
+      "env": {
+        "VICTORY_RELAY": "1",
+        "VICTORY_CARD_STEPS": "0",
+        "VICTORY_TEXTURE_NO_WAIT": "0"
+      },
       "smoothMotion": false,
       "image": "assets/preset-4.jpg",
-      "fpsHint": "Qualité max (-Quality), très lent",
-      "warning": "Très lent, mode Qualité (BVH_MISS=1 gardé pour éviter le crash NVIDIA)"
+      "fpsHint": {
+        "en": "Max quality (-Quality), very slow",
+        "fr": "Qualité max (-Quality), très lent"
+      },
+      "warning": {
+        "en": "Very slow, Quality mode (BVH_MISS=1 kept to avoid the NVIDIA crash)",
+        "fr": "Très lent, mode Qualité (BVH_MISS=1 gardé pour éviter le crash NVIDIA)"
+      }
     },
     {
       "id": "custom",
       "label": "CUSTOM SETTINGS",
       "console": "series-s",
       "scale": 0.5,
-      "env": { "VICTORY_COMPOSE": "1", "VICTORY_OWN_UPSCALER": "1", "VICTORY_RENDER_SCALE": "0.5" },
+      "env": {
+        "VICTORY_COMPOSE": "1",
+        "VICTORY_OWN_UPSCALER": "1",
+        "VICTORY_RENDER_SCALE": "0.5"
+      },
       "smoothMotion": true,
       "image": "assets/bg.jpg",
-      "fpsHint": "Éditeur libre",
+      "fpsHint": {
+        "en": "Free editor",
+        "fr": "Éditeur libre"
+      },
       "warning": null,
       "isCustom": true
     }

@@ -1,22 +1,142 @@
 {
   "remote": "",
   "updatedAt": "2026-11-27",
-  "buyUrl": "https://www.rockstargames.com/fr/VI",
+  "buyUrl": "https://www.rockstargames.com/VI",
   "patchNotesUrl": "https://support.rockstargames.com/",
   "steps": [
-    { "id": "trailer", "label": "Bande-annonce", "status": "done", "date": "2023-12-05", "note": "Trailer 1 (déc. 2023), Trailer 2 (mai 2025), trailer de lancement (15 oct. 2026)." },
-    { "id": "console", "label": "Sortie console", "status": "done", "date": "2026-11-19", "note": "Disponible sur PS5 et Xbox Series X|S." },
-    { "id": "pc-announce", "label": "Annonce PC", "status": "current", "date": null, "note": "Rockstar n'a pas encore annoncé la version PC." },
-    { "id": "pc-release", "label": "Sortie PC", "status": "todo", "date": null, "note": "Achète le jeu dès sa sortie sur PC." },
-    { "id": "online", "label": "GTA Online", "status": "todo", "date": null, "note": "Mode en ligne de GTA VI." }
+    {
+      "id": "trailer",
+      "label": {
+        "en": "Trailer",
+        "fr": "Bande-annonce"
+      },
+      "status": "done",
+      "date": "2023-12-05",
+      "note": {
+        "en": "Trailer 1 (Dec 2023), Trailer 2 (May 2025), launch trailer (Oct 15, 2026).",
+        "fr": "Trailer 1 (déc. 2023), Trailer 2 (mai 2025), trailer de lancement (15 oct. 2026)."
+      }
+    },
+    {
+      "id": "console",
+      "label": {
+        "en": "Console release",
+        "fr": "Sortie console"
+      },
+      "status": "done",
+      "date": "2026-11-19",
+      "note": {
+        "en": "Out on PS5 and Xbox Series X|S.",
+        "fr": "Disponible sur PS5 et Xbox Series X|S."
+      }
+    },
+    {
+      "id": "pc-announce",
+      "label": {
+        "en": "PC announcement",
+        "fr": "Annonce PC"
+      },
+      "status": "current",
+      "date": null,
+      "note": {
+        "en": "Rockstar has not announced the PC version yet.",
+        "fr": "Rockstar n'a pas encore annoncé la version PC."
+      }
+    },
+    {
+      "id": "pc-release",
+      "label": {
+        "en": "PC release",
+        "fr": "Sortie PC"
+      },
+      "status": "todo",
+      "date": null,
+      "note": {
+        "en": "Buy the game as soon as it is out on PC.",
+        "fr": "Achète le jeu dès sa sortie sur PC."
+      }
+    },
+    {
+      "id": "online",
+      "label": {
+        "en": "GTA Online",
+        "fr": "GTA Online"
+      },
+      "status": "todo",
+      "date": null,
+      "note": {
+        "en": "GTA VI's online mode.",
+        "fr": "Mode en ligne de GTA VI."
+      }
+    }
   ],
   "news": [
-    { "date": "2026-11-23", "title": "Grand Theft Auto VI: The Album (Deluxe Edition)", "kind": "Musique" },
-    { "date": "2026-11-20", "title": "Grand Theft Auto VI: The Album disponible", "kind": "Musique" },
-    { "date": "2026-11-19", "title": "Grand Theft Auto VI est maintenant disponible", "kind": "Sortie" },
-    { "date": "2026-10-15", "title": "Bande-annonce de lancement", "kind": "Trailer" },
-    { "date": "2025-05-06", "title": "Bande-annonce 2", "kind": "Trailer" },
-    { "date": "2023-12-05", "title": "Bande-annonce 1", "kind": "Trailer" }
+    {
+      "date": "2026-11-23",
+      "title": {
+        "en": "Grand Theft Auto VI: The Album (Deluxe Edition)",
+        "fr": "Grand Theft Auto VI: The Album (Deluxe Edition)"
+      },
+      "kind": {
+        "en": "Music",
+        "fr": "Musique"
+      }
+    },
+    {
+      "date": "2026-11-20",
+      "title": {
+        "en": "Grand Theft Auto VI: The Album now available",
+        "fr": "Grand Theft Auto VI: The Album disponible"
+      },
+      "kind": {
+        "en": "Music",
+        "fr": "Musique"
+      }
+    },
+    {
+      "date": "2026-11-19",
+      "title": {
+        "en": "Grand Theft Auto VI is now available",
+        "fr": "Grand Theft Auto VI est maintenant disponible"
+      },
+      "kind": {
+        "en": "Release",
+        "fr": "Sortie"
+      }
+    },
+    {
+      "date": "2026-10-15",
+      "title": {
+        "en": "Launch trailer",
+        "fr": "Bande-annonce de lancement"
+      },
+      "kind": {
+        "en": "Trailer",
+        "fr": "Trailer"
+      }
+    },
+    {
+      "date": "2025-05-06",
+      "title": {
+        "en": "Trailer 2",
+        "fr": "Bande-annonce 2"
+      },
+      "kind": {
+        "en": "Trailer",
+        "fr": "Trailer"
+      }
+    },
+    {
+      "date": "2023-12-05",
+      "title": {
+        "en": "Trailer 1",
+        "fr": "Bande-annonce 1"
+      },
+      "kind": {
+        "en": "Trailer",
+        "fr": "Trailer"
+      }
+    }
   ],
   "patches": []
 }

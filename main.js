@@ -14,10 +14,21 @@ let mainWin = null, splashWin = null, activeProc = null;
 const enginePath = () => app.isPackaged
   ? path.join(process.resourcesPath, 'engine', 'victory-launcher.ps1')
   : path.join(__dirname, 'engine', 'victory-launcher.ps1');
-const configPath = () => path.join(app.getPath('appData'), 'victory-hub', 'config.json');
+const dataDir = () => path.join(app.getPath('appData'), 'victory-hub');
+const configPath = () => path.join(dataDir(), 'config.json');
+const cachePath = (name) => path.join(dataDir(), `${name}-cache.json`);
+function readCache(name, maxAgeMs = Infinity) {
+  try {
+    const c = JSON.parse(fs.readFileSync(cachePath(name), 'utf8'));
+    return Date.now() - c.at <= maxAgeMs ? c.data : null;
+  } catch { return null; }
+}
+function writeCache(name, data) {
+  try { fs.mkdirSync(dataDir(), { recursive: true }); fs.writeFileSync(cachePath(name), JSON.stringify({ at: Date.now(), data }), 'utf8'); } catch {}
+}
 
 function loadConfig() {
-  const def = { root: '', gameDir: '', gameExeName: 'game_scarlett_master.exe', presetId: 'series-s-med', customPreset: null, onboarded: false };
+  const def = { root: '', gameDir: '', gameExeName: 'game_scarlett_master.exe', presetId: 'series-s-med', customPreset: null, onboarded: false, lang: 'en', ghQueries: ['victory language:rust'], rpc: true };
   try { return { ...def, ...JSON.parse(fs.readFileSync(configPath(), 'utf8')) }; } catch { return def; }
 }
 function saveConfig(cfg) {
@@ -73,13 +84,13 @@ function fetchGithubInfo(repoUrl) {
   const m = URL_REGEX.exec((repoUrl || '').trim());
   if (!m) return Promise.resolve(null);
   return new Promise((resolve) => {
-    const req = https.get(`https://api.github.com/repos/${m[1]}/${m[2]}`, { headers: { 'User-Agent': 'VictoryHub' } }, (res) => {
+    const req = https.get(`https://api.github.com/repos/${m[1]}/${m[2]}`, { headers: { 'User-Agent': 'VictoryHub', Accept: 'application/vnd.github+json' } }, (res) => {
       let raw = '';
       res.on('data', (c) => (raw += c));
       res.on('end', () => {
         try {
           const j = JSON.parse(raw);
-          resolve({ fullName: j.full_name, desc: j.description, stars: j.stargazers_count, pushedAt: j.pushed_at });
+          resolve({ fullName: j.full_name, desc: j.description, stars: j.stargazers_count, pushedAt: j.pushed_at, parent: j.parent?.full_name || null });
         } catch { resolve(null); }
       });
     });
@@ -102,10 +113,11 @@ function scanLocalVersions(rootDir) {
   return found;
 }
 
-function httpsJson(url, timeout = 6000) {
+function httpsJson(url, timeout = 8000) {
   return new Promise((resolve) => {
     if (!/^https:\/\//.test(url || '')) return resolve(null);
-    const req = https.get(url, { headers: { 'User-Agent': 'VictoryHub' }, timeout }, (res) => {
+    const headers = { 'User-Agent': 'VictoryHub', Accept: /api\.github\.com/.test(url) ? 'application/vnd.github+json' : 'application/json' };
+    const req = https.get(url, { headers, timeout }, (res) => {
       if (res.statusCode !== 200) { res.resume(); return resolve(null); }
       let raw = '';
       res.on('data', (c) => (raw += c));
@@ -121,6 +133,94 @@ async function loadTracker() {
   try { local = JSON.parse(fs.readFileSync(path.join(__dirname, 'tracker.json'), 'utf8')); } catch {}
   const remote = local?.remote ? await httpsJson(local.remote) : null;
   return remote ? { ...remote, source: 'remote' } : { ...(local || {}), source: 'local' };
+}
+
+// ---------------------------------------------------------------
+// Suggestions : PortWatch (top 3 par score), forks populaires (> 5 ★) de ces 3 dépôts,
+// et recherche GitHub (par étoiles). Cache disque 30 min, l'API GitHub anonyme est limitée.
+// ---------------------------------------------------------------
+const PW_DATA = 'https://portwatch-vi.xyz/data/tracker.json';
+const LADDER = [['loads', 10], ['boots', 20], ['menu', 30], ['world', 40], ['playable', 50]];
+const GW_W = { loader: 0.2, shaders: 0.28, graphics: 0.32, proven: 0.2 };
+const STAB = { unknown: 0, constant: 0, often: 0.25, sometimes: 0.55, rarely: 0.8, stable: 1 };
+const c01 = (v) => (Number.isFinite(+v) ? Math.min(1, Math.max(0, +v)) : 0);
+const lv = (v) => (v === true ? 1 : v === false || v == null ? 0 : c01(v));
+// Même barème que portwatch-vi.xyz (assets/js/scoring.js).
+function pwScore(e) {
+  const gta = e.gta || {};
+  let score = 10 * Object.entries(GW_W).reduce((s, [k, w]) => s + w * c01(e.groundwork?.[k]), 0);
+  let prev = score, reached = 'groundwork';
+  for (const [k, at] of LADDER) {
+    const v = lv(gta[k]);
+    if (v >= 1) { score = at; prev = at; reached = k; continue; }
+    if (v > 0) score = Math.max(score, prev + v * (at - prev));
+    break;
+  }
+  if (reached === 'playable') {
+    const stab = typeof gta.stability === 'number' ? c01(gta.stability) : STAB[gta.stability] || 0;
+    const q = 0.35 * c01(gta.story) + 0.25 * c01(gta.render) + 0.2 * c01((+gta.fps || 0) / 30) + 0.2 * stab;
+    score = 50 + q * 50;
+  }
+  if (Number.isFinite(e.manualScore)) score = e.manualScore;
+  return { score: Math.round(score * 10) / 10, reached };
+}
+const gpuFromText = (t = '') => {
+  const g = [];
+  if (/nvidia|rtx|gtx|geforce/i.test(t)) g.push('NVIDIA');
+  if (/\bamd\b|radeon|rx ?\d{3,4}|xtx/i.test(t)) g.push('AMD');
+  if (/intel|\barc\b/i.test(t)) g.push('Intel');
+  return g;
+};
+const slimRepo = (r, extra = {}) => ({
+  repo: r.full_name, url: r.html_url, stars: r.stargazers_count, forks: r.forks_count,
+  desc: r.description || '', pushedAt: r.pushed_at, lang: r.language, ...extra
+});
+
+async function getSuggestions({ force = false, queries } = {}) {
+  if (!force) { const c = readCache('suggest', 30 * 60 * 1000); if (c) return { ...c, cached: true }; }
+  const out = { fetchedAt: new Date().toISOString(), portwatch: null, top: [], forks: [], search: [], errors: [] };
+
+  const pw = await httpsJson(PW_DATA, 12000);
+  if (pw?.efforts) {
+    const efforts = pw.efforts.filter((e) => !e.nuked).map((e) => {
+      const sc = pwScore(e);
+      return {
+        id: e.id, name: e.name, repo: typeof e.repo === 'string' && e.repo.includes('/') ? e.repo : null,
+        tier: e.tier, gpu: e.gpu || [], basedOn: e.basedOn || [], summary: e.summary || '', highlights: e.highlights || [],
+        fps: +(e.gta?.fps || 0), playable: sc.reached === 'playable', score: sc.score, reached: sc.reached,
+        stars: e.stats?.stars || 0, pushedAt: e.stats?.pushedAt || null
+      };
+    }).sort((a, b) => b.score - a.score || b.stars - a.stars);
+    out.portwatch = { updated: pw.updated, efforts };
+    out.top = efforts.filter((e) => e.repo).slice(0, 3);
+  } else out.errors.push('portwatch');
+
+  // Forks des 3 meilleurs : les 3 plus étoilés au-delà de 5 étoiles, pour chacun.
+  for (const t of out.top) {
+    const list = await httpsJson(`https://api.github.com/repos/${t.repo}/forks?sort=stargazers&per_page=100`);
+    if (!Array.isArray(list)) { out.errors.push('forks:' + t.repo); continue; }
+    list.filter((f) => f.stargazers_count > 5).sort((a, b) => b.stargazers_count - a.stargazers_count).slice(0, 3)
+      .forEach((f) => out.forks.push(slimRepo(f, { parent: t.repo, gpu: gpuFromText(`${f.name} ${f.description || ''}`).length ? gpuFromText(`${f.name} ${f.description || ''}`) : t.gpu })));
+  }
+
+  // Recherche GitHub globale, triée par étoiles.
+  const qs = (queries && queries.length ? queries : ['victory language:rust']).slice(0, 4);
+  const seen = new Set();
+  for (const q of qs) {
+    const r = await httpsJson(`https://api.github.com/search/repositories?q=${encodeURIComponent(q)}&sort=stars&order=desc&per_page=10`);
+    if (!r?.items) { out.errors.push('search:' + q); continue; }
+    r.items.forEach((it) => {
+      if (seen.has(it.full_name)) return;
+      seen.add(it.full_name);
+      out.search.push(slimRepo(it, { query: q, gpu: gpuFromText(`${it.name} ${it.description || ''}`) }));
+    });
+  }
+  out.search.sort((a, b) => b.stars - a.stars);
+  out.search = out.search.slice(0, 10);
+
+  if (out.portwatch || out.search.length) writeCache('suggest', out);
+  else { const old = readCache('suggest'); if (old) return { ...old, cached: true, stale: true }; }
+  return out;
 }
 
 // Cherche game_scarlett_master.exe dans les emplacements courants de chaque disque.
@@ -148,17 +248,28 @@ function detectGameDirs(exeName = 'game_scarlett_master.exe') {
   return [...found];
 }
 
+const ICON = path.join(__dirname, 'assets', 'icon.ico');
+
 app.whenReady().then(() => {
   Menu.setApplicationMenu(null);
-  splashWin = new BrowserWindow({ width: 380, height: 160, frame: false, alwaysOnTop: true, backgroundColor: '#000000', resizable: false });
+  // Fenêtre de chargement affichée tout de suite, la principale se prépare derrière.
+  splashWin = new BrowserWindow({ width: 420, height: 250, frame: false, resizable: false, center: true, show: true, alwaysOnTop: true, skipTaskbar: false, backgroundColor: '#0c0c0e', icon: ICON, title: 'Victory Hub' });
   splashWin.loadFile(path.join(__dirname, 'renderer', 'splash.html'));
 
   mainWin = new BrowserWindow({
-    width: 1140, height: 700, minWidth: 960, minHeight: 600, show: false, backgroundColor: '#090612',
-    webPreferences: { contextIsolation: true, nodeIntegration: false, webviewTag: true, preload: path.join(__dirname, 'preload.js') }
+    width: 1240, height: 740, minWidth: 960, minHeight: 600, show: false, backgroundColor: '#0c0c0e', icon: ICON, title: 'Victory Hub',
+    // Barre de titre Windows retirée : la topbar de l'app sert de barre (glisser), boutons natifs par-dessus.
+    titleBarStyle: 'hidden', titleBarOverlay: { color: '#00000000', symbolColor: '#ffffff', height: 40 },
+    webPreferences: { contextIsolation: true, nodeIntegration: false, webviewTag: true, preload: path.join(__dirname, 'preload.js'), backgroundThrottling: false }
   });
   mainWin.loadFile(path.join(__dirname, 'renderer', 'index.html'));
-  mainWin.once('ready-to-show', () => setTimeout(() => { if (splashWin && !splashWin.isDestroyed()) splashWin.close(); mainWin.show(); }, 900));
+  const reveal = () => {
+    if (!mainWin || mainWin.isDestroyed() || mainWin.isVisible()) return;
+    mainWin.show();
+    if (splashWin && !splashWin.isDestroyed()) splashWin.close();
+  };
+  ipcMain.once('app:ready', reveal);
+  setTimeout(reveal, 8000); // filet de sécurité
 });
 
 app.on('window-all-closed', () => {
@@ -173,7 +284,13 @@ ipcMain.handle('dialog:pick', async (_, type) => {
   const res = await dialog.showOpenDialog(mainWin, { properties: [type === 'dir' ? 'openDirectory' : 'openFile'] });
   return res.canceled ? null : res.filePaths[0];
 });
-ipcMain.handle('ps:run', (_, action, opts) => runPs(action, opts, action !== 'state'));
+ipcMain.handle('ps:run', async (_, action, opts) => {
+  const res = await runPs(action, opts, action !== 'state');
+  if (action === 'state' && res.code === 0) { try { JSON.parse(res.stdout); writeCache('state', res.stdout); } catch {} }
+  return res;
+});
+ipcMain.handle('state:cached', () => readCache('state'));
+ipcMain.handle('suggest:get', (_, opts) => getSuggestions(opts || {}));
 ipcMain.handle('ps:cancel', () => activeProc?.pid ? (spawn('taskkill', ['/pid', String(activeProc.pid), '/T', '/F'], { windowsHide: true }), true) : false);
 ipcMain.handle('shell:open', (_, url) => /^https:\/\//.test(url) && shell.openExternal(url));
 ipcMain.handle('github:info', (_, url) => fetchGithubInfo(url));
@@ -186,18 +303,77 @@ ipcMain.handle('sys:info', () => ({
   freeGB: +(os.freemem() / 1073741824).toFixed(1),
   os: `Windows ${os.release()}`
 }));
-// Etat du jeu : process victory(.exe|_sm.exe) + memoire utilisee
+// Etat du jeu : process victory*.exe, mémoire, et la légende de fenêtre
+// « | VIctory 22 fps 45.1 ms/frame 3300 draws/frame » mise à jour chaque seconde par le moteur.
+const CAPTION_RE = /VIctory\s+([\d.]+)\s*fps\s+([\d.]+)\s*ms\/frame\s+([\d.]+)\s*draws\/frame/i;
 ipcMain.handle('game:status', () => new Promise((resolve) => {
-  execFile('tasklist', ['/FO', 'CSV', '/NH'], { windowsHide: true }, (err, out) => {
+  execFile('tasklist', ['/V', '/FO', 'CSV', '/NH', '/FI', 'IMAGENAME eq victory*'], { windowsHide: true, timeout: 4000 }, (err, out) => {
     if (err) return resolve({ running: false });
-    let memKB = 0, running = false;
+    let memKB = 0, running = false, perf = null;
     for (const line of out.split(/\r?\n/)) {
-      const cols = line.split('","').map((c) => c.replace(/"/g, ''));
-      if (GAME_PROCS.includes((cols[0] || '').toLowerCase())) { running = true; memKB += parseInt((cols[4] || '0').replace(/[^\d]/g, ''), 10) || 0; }
+      if (!line.startsWith('"')) continue;
+      const cols = line.slice(1, -1).split('","');
+      if (!GAME_PROCS.includes((cols[0] || '').toLowerCase())) continue;
+      running = true;
+      memKB += parseInt((cols[4] || '0').replace(/[^\d]/g, ''), 10) || 0;
+      const m = CAPTION_RE.exec(cols[cols.length - 1] || '');
+      if (m) perf = { fps: +m[1], ms: +m[2], draws: +m[3] };
     }
-    resolve({ running, memMB: Math.round(memKB / 1024), freeGB: +(os.freemem() / 1073741824).toFixed(1) });
+    resolve({ running, memMB: Math.round(memKB / 1024), freeGB: +(os.freemem() / 1073741824).toFixed(1), perf });
   });
 }));
+
+// ---------------------------------------------------------------
+// Discord Rich Presence (IPC local de Discord, sans dépendance).
+// Application Discord officielle « Grand Theft Auto VI » : vrai nom et vraie icône du jeu.
+// ---------------------------------------------------------------
+const net = require('net');
+const DISCORD_APP_ID = '1445160676522856458';
+const GTA6_ICON = 'https://cdn.discordapp.com/app-icons/1445160676522856458/251322eb2a778edc62ecce8d791e3701.png?size=512';
+const rpc = { sock: null, ready: false, pending: null, connecting: false };
+function rpcSend(op, payload) {
+  if (!rpc.sock) return;
+  const json = Buffer.from(JSON.stringify(payload), 'utf8');
+  const head = Buffer.alloc(8);
+  head.writeInt32LE(op, 0); head.writeInt32LE(json.length, 4);
+  rpc.sock.write(Buffer.concat([head, json]));
+}
+function rpcConnect(i = 0) {
+  if (rpc.sock || rpc.connecting || process.platform !== 'win32') return;
+  if (i > 9) return;
+  rpc.connecting = true;
+  const sock = net.createConnection(`\\\\?\\pipe\\discord-ipc-${i}`);
+  sock.once('connect', () => {
+    rpc.connecting = false; rpc.sock = sock;
+    rpcSend(0, { v: 1, client_id: DISCORD_APP_ID });
+  });
+  sock.on('data', (buf) => {
+    // op 1 / evt READY après le handshake
+    try { const msg = JSON.parse(buf.slice(8).toString('utf8')); if (msg.evt === 'READY') { rpc.ready = true; if (rpc.pending !== null) rpcActivity(rpc.pending); } } catch {}
+  });
+  sock.on('error', () => { rpc.connecting = false; if (!rpc.sock) rpcConnect(i + 1); });
+  sock.on('close', () => { rpc.sock = null; rpc.ready = false; rpc.connecting = false; });
+}
+function rpcActivity(activity) {
+  rpc.pending = activity;
+  if (!rpc.sock) { if (activity) rpcConnect(); return; }
+  if (!rpc.ready) return;
+  rpcSend(1, { cmd: 'SET_ACTIVITY', args: { pid: process.pid, activity: activity || undefined }, nonce: String(Date.now()) + Math.random() });
+}
+ipcMain.handle('rpc:set', (_, kind, info = {}) => {
+  if (kind === 'launching') {
+    rpcActivity({ details: 'Launching GTA VI in Victory Hub !', state: info.preset ? `Preset: ${info.preset}` : 'Victory Hub',
+      assets: { large_image: GTA6_ICON, large_text: 'Grand Theft Auto VI' }, instance: false });
+  } else if (kind === 'playing') {
+    rpcActivity({ details: 'Playing GTA VI', state: info.preset ? `${info.preset} · via Victory Hub` : 'via Victory Hub',
+      timestamps: { start: Math.floor((info.start || Date.now()) / 1000) },
+      assets: { large_image: GTA6_ICON, large_text: 'Grand Theft Auto VI' }, instance: false });
+  } else {
+    rpcActivity(null);
+  }
+  return true;
+});
+
 ipcMain.handle('game:kill', () => new Promise((resolve) => {
   const args = ['/T', '/F'];
   GAME_PROCS.forEach((p) => args.push('/IM', p));
