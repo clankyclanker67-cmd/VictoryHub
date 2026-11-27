@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Victory Hub</title>
+  <link rel="icon" href="../assets/icon-256.png" />
+  <link rel="stylesheet" href="theme.css" />
+</head>
+<body>
+  <div class="drag-strip"></div>
+  <!-- ============ TOPBAR ============ -->
+  <header id="topbar" class="topbar">
+    <button class="brand" data-view="home">
+      <img class="brand-mark" src="../assets/vh-logo.png" alt="" />
+      <span class="brand-txt">VICTORY<small>HUB</small></span>
+    </button>
+    <nav class="nav">
+      <button class="nav-link active" data-view="home" data-i18n="nav.home">HOME</button>
+      <button class="nav-link" data-view="presets" data-i18n="nav.presets">PRESETS</button>
+      <button class="nav-link" data-view="versions" data-i18n="nav.versions">VERSIONS</button>
+      <button class="nav-link" data-view="tracker" data-i18n="nav.tracker">PC TRACKER</button>
+      <button class="nav-link" data-view="portwatch">PORTWATCH</button>
+      <button class="nav-link ext" data-url="https://www.rockstargames.com/VI">ROCKSTAR <i>↗</i></button>
+    </nav>
+    <div class="top-right">
+      <button id="top-install" class="pill-outline sm" data-i18n="top.install">Install a version</button>
+      <span id="gpu-pill" class="gpu" data-i18n-title="top.gpu"><svg class="ic" data-ic="gpu"></svg><b>…</b></span>
+      <button class="top-icon" data-view="logs" data-i18n-title="nav.logs"><svg class="ic" data-ic="terminal"></svg></button>
+      <button class="top-icon" data-view="settings" data-i18n-title="nav.settings"><svg class="ic" data-ic="gear"></svg></button>
+    </div>
+  </header>
+
+  <main id="scroller" class="scroller">
+
+    <!-- ============ HOME ============ -->
+    <section id="view-home" class="view active">
+      <div class="hero">
+        <div id="hero-slides" class="hero-slides"></div>
+        <div class="hero-shade"></div>
+        <div class="hero-content">
+          <img src="../assets/logo.svg" class="hero-logo" alt="Grand Theft Auto VI" />
+          <div class="hero-text">
+            <span id="hero-kicker" class="kicker">GRAND THEFT AUTO VI</span>
+            <h1 id="hero-title"></h1>
+            <div class="cta-row">
+              <button id="btn-primary" class="pill-pink">Play</button>
+              <button id="btn-secondary" class="pill-outline" data-i18n="home.changePreset">Change preset</button>
+            </div>
+            <div id="hero-warn" class="warn hidden"></div>
+          </div>
+        </div>
+        <div class="hero-ctrl">
+          <button id="slide-pause" class="icon-btn" title="Pause">
+            <svg id="ico-pause" viewBox="0 0 24 24"><rect x="7" y="5" width="3.5" height="14" rx="1"/><rect x="13.5" y="5" width="3.5" height="14" rx="1"/></svg>
+            <svg id="ico-play" class="hidden" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <div id="slide-dots" class="dots"></div>
+        </div>
+      </div>
+
+      <div class="home-grid wrap">
+        <article id="feature-card" class="feature">
+          <div class="feature-img"><img id="feature-img" src="../assets/preset-2.jpg" alt="" /></div>
+          <div class="feature-body">
+            <span class="kicker" data-i18n="home.activeProfile">ACTIVE PROFILE</span>
+            <h2 id="feature-title">SERIES S - MEDIUM</h2>
+            <ul id="feature-specs" class="specs"></ul>
+            <div id="feature-suggest" class="suggest-line hidden"></div>
+          </div>
+        </article>
+
+        <div class="status-list">
+          <button class="status" data-goto="versions">
+            <span class="tile" id="tile-version"><svg class="ic" data-ic="layers"></svg></span>
+            <div><span class="kicker" data-i18n="st.version">VERSION</span><strong id="st-version">—</strong><small id="st-version-sub"></small></div>
+          </button>
+          <button class="status" data-goto="settings">
+            <span class="tile" id="tile-game"><svg class="ic" data-ic="folder"></svg></span>
+            <div><span class="kicker" data-i18n="st.game">GAME FOLDER</span><strong id="st-game">—</strong><small id="st-game-sub"></small></div>
+          </button>
+          <button class="status" data-goto="versions">
+            <span class="tile" id="tile-shaders"><svg class="ic" data-ic="chip"></svg></span>
+            <div><span class="kicker">SHADERS</span><strong id="st-shaders">—</strong><small id="st-shaders-sub"></small></div>
+          </button>
+          <button class="status" data-goto="versions">
+            <span class="tile" id="tile-prereq"><svg class="ic" data-ic="check"></svg></span>
+            <div><span class="kicker" data-i18n="st.prereq">REQUIREMENTS</span><strong id="st-prereq">—</strong><small id="st-prereq-sub"></small></div>
+          </button>
+        </div>
+      </div>
+
+      <div class="wrap section">
+        <div class="section-head">
+          <h3>Presets</h3>
+          <button class="link" data-view="presets" data-i18n="common.seeAll">See all →</button>
+        </div>
+        <div id="preset-strip" class="preset-grid strip"></div>
+      </div>
+    </section>
+
+    <!-- ============ PRESETS ============ -->
+    <section id="view-presets" class="view page">
+      <div class="wrap">
+        <div class="page-head">
+          <div><span class="kicker" data-i18n="presets.kicker">GRAPHICS QUALITY</span><h2>Presets</h2></div>
+          <button id="btn-custom-edit" class="pill-outline">Custom Settings</button>
+        </div>
+        <div id="preset-suggest" class="suggest-banner hidden"></div>
+        <div id="preset-grid" class="preset-grid"></div>
+      </div>
+    </section>
+
+    <!-- ============ VERSIONS ============ -->
+    <section id="view-versions" class="view page">
+      <div class="wrap">
+        <div class="page-head">
+          <div><span class="kicker" data-i18n="versions.kicker">VICTORY FORKS</span><h2>Versions</h2></div>
+          <div class="btns">
+            <button id="btn-scan-local" class="pill-outline" data-i18n="versions.scan">Detect on this PC</button>
+            <button id="btn-install" class="pill-pink" data-i18n="versions.install">+ Install</button>
+          </div>
+        </div>
+        <div id="prereq-row" class="prereq-row"></div>
+        <div id="local-found" class="note hidden"></div>
+        <div class="versions-layout">
+          <div id="versions-list" class="v-list"></div>
+          <aside id="v-detail" class="v-detail"></aside>
+        </div>
+
+        <div class="section sg-section">
+          <div class="section-head">
+            <h3 data-i18n="sg.title">Suggested versions</h3>
+            <div class="sg-head-right">
+              <small id="sg-status" class="muted"></small>
+              <button id="sg-refresh" class="top-icon" data-i18n-title="common.refresh"><svg class="ic" data-ic="reload"></svg></button>
+            </div>
+          </div>
+          <div class="tabs" id="sg-tabs">
+            <button class="tab on" data-tab="top" data-i18n="sg.tabTop">PortWatch top 3</button>
+            <button class="tab" data-tab="forks" data-i18n="sg.tabForks">Popular forks</button>
+            <button class="tab" data-tab="search" data-i18n="sg.tabSearch">GitHub search</button>
+          </div>
+          <p id="sg-hint" class="sg-hint muted"></p>
+          <div id="sg-list" class="sg-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section id="view-settings" class="view page">
+      <div class="wrap narrow">
+        <div class="page-head">
+          <div><span class="kicker" data-i18n="settings.kicker">CONFIGURATION</span><h2 data-i18n="settings.title">Settings</h2></div>
+        </div>
+        <div class="panel">
+          <label class="field"><span><svg class="ic" data-ic="globe"></svg><i data-i18n="settings.lang">Language</i></span>
+            <select id="cfg-lang"><option value="en">English</option><option value="fr">Français</option></select>
+          </label>
+          <label class="field"><span><svg class="ic" data-ic="folder"></svg><i data-i18n="settings.gameDir">Game folder (GTA VI)</i></span>
+            <div class="field-row"><input id="cfg-gamedir" type="text" placeholder="C:\Games\GTA VI" /><button id="detect-gamedir" class="pill-outline sm" data-i18n="common.detect">Detect</button><button id="pick-gamedir" class="pill-outline sm" data-i18n="common.browse">Browse</button></div>
+            <div id="detect-results" class="pick-list hidden"></div>
+          </label>
+          <label class="field"><span><svg class="ic" data-ic="file"></svg><i data-i18n="settings.exe">Game executable</i></span><input id="cfg-exe" type="text" /></label>
+          <label class="field"><span><svg class="ic" data-ic="layers"></svg><i data-i18n="settings.root">Hub folder (Root)</i></span>
+            <div class="field-row"><input id="cfg-root" type="text" data-i18n-ph="common.default" placeholder="Default" /><button id="pick-root" class="pill-outline sm" data-i18n="common.browse">Browse</button></div>
+          </label>
+          <label class="field"><span><svg class="ic" data-ic="search"></svg><i data-i18n="settings.queries">GitHub searches for suggestions (one per line)</i></span>
+            <textarea id="cfg-queries" rows="2" placeholder="victory language:rust"></textarea>
+          </label>
+          <label class="chk"><input id="cfg-rpc" type="checkbox" checked /> <span data-i18n="settings.rpc">Discord Rich Presence (“Playing GTA VI” on your profile)</span></label>
+          <div class="panel-foot">
+            <button id="btn-rerun-setup" class="link" data-i18n="settings.rerun">Run the setup assistant again</button>
+            <span class="grow"></span>
+            <span id="cfg-saved" class="saved hidden" data-i18n="common.saved">Saved</span>
+            <button id="cfg-save" class="pill-pink" data-i18n="common.save">Save</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PC TRACKER ============ -->
+    <section id="view-tracker" class="view page">
+      <div class="wrap">
+        <div class="tr-banner">
+          <div class="tr-banner-txt">
+            <span class="kicker">GRAND THEFT AUTO VI · PC</span>
+            <h2 data-i18n="tr.title">PC version tracker</h2>
+            <small id="tr-updated" class="muted"></small>
+            <div class="cta-row">
+              <button id="tr-buy" class="pill-pink">Buy on PC</button>
+              <button id="tr-official" class="pill-outline" data-i18n="tr.official">Official page ↗</button>
+            </div>
+          </div>
+        </div>
+        <div id="tr-steps" class="tr-steps"></div>
+        <div class="tr-cols">
+          <div>
+            <div class="section-head"><h3 data-i18n="tr.news">News</h3></div>
+            <div id="tr-news" class="tr-list"></div>
+          </div>
+          <div>
+            <div class="section-head"><h3 data-i18n="tr.patches">Rockstar fixes</h3><button id="tr-patchnotes" class="link" data-i18n="tr.patchNotes">Patch notes ↗</button></div>
+            <div id="tr-patches" class="tr-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PORTWATCH ============ -->
+    <section id="view-portwatch" class="view pw">
+      <div class="pw-bar">
+        <div class="pw-title"><svg class="ic" data-ic="globe"></svg><strong>Portwatch</strong><small>portwatch-vi.xyz</small></div>
+        <div class="btns">
+          <button id="pw-reload" class="top-icon" data-i18n-title="common.refresh"><svg class="ic" data-ic="reload"></svg></button>
+          <button class="pill-outline sm" data-url="https://portwatch-vi.xyz/" data-i18n="pw.open">Open in browser ↗</button>
+        </div>
+      </div>
+      <div id="pw-host" class="pw-host"></div>
+    </section>
+
+    <!-- ============ LOGS ============ -->
+    <section id="view-logs" class="view page">
+      <div class="wrap">
+        <div class="page-head">
+          <div><span class="kicker" data-i18n="logs.kicker">ENGINE OUTPUT</span><h2 data-i18n="logs.title">Log</h2></div>
+          <button id="btn-clear-log" class="pill-outline" data-i18n="logs.clear">Clear</button>
+        </div>
+        <div id="log-box" class="log-box" data-i18n-empty="logs.empty"></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ OPERATION OVERLAY ============ -->
+  <div id="loading-overlay" class="overlay hidden">
+    <img src="../assets/logo.svg" class="ov-logo" alt="" />
+    <p id="loading-text">Loading…</p>
+    <div class="bar"><i></i></div>
+    <code id="loading-line"></code>
+    <button id="btn-cancel" class="pill-outline sm" data-i18n="common.cancel">Cancel</button>
+  </div>
+
+  <!-- ============ DIALOGS ============ -->
+  <dialog id="dlg-install">
+    <h3 data-i18n="inst.title">Install from GitHub</h3>
+    <label class="field"><span data-i18n="inst.known">Known repositories</span><select id="inst-known"></select></label>
+    <label class="field"><span data-i18n="inst.url">GitHub URL</span><input id="inst-url" type="text" placeholder="https://github.com/owner/repo" /></label>
+    <label class="field"><span data-i18n="inst.name">Local name (optional)</span><input id="inst-name" type="text" /></label>
+    <label class="chk"><input id="inst-confirm" type="checkbox" /> <span data-i18n="inst.confirm">I confirm I want to download and compile third-party code on my PC.</span></label>
+    <div class="dlg-foot"><button id="inst-close" class="pill-outline" data-i18n="common.cancel">Cancel</button><button id="inst-go" class="pill-pink" disabled data-i18n="inst.go">Install</button></div>
+  </dialog>
+
+  <dialog id="dlg-uninstall">
+    <h3 data-i18n="uninst.title">Uninstall version</h3>
+    <p id="uninst-label" class="muted"></p>
+    <label class="chk"><input id="uninst-keep" type="checkbox" checked /> <span data-i18n="uninst.keep">Keep game saves</span></label>
+    <div class="dlg-foot"><button id="uninst-close" class="pill-outline" data-i18n="common.cancel">Cancel</button><button id="uninst-go" class="pill-danger" data-i18n="uninst.go">Uninstall</button></div>
+  </dialog>
+
+  <dialog id="dlg-custom">
+    <h3>Custom Settings</h3>
+    <label class="field"><span>Console</span><select id="c-console"><option value="series-s">Series S (1080p)</option><option value="series-x">Series X (4K)</option></select></label>
+    <label class="field"><span><i data-i18n="custom.scale">Render scale</i>: <strong id="c-scale-val">0.5</strong></span><input id="c-scale" type="range" min="0.25" max="1" step="0.05" value="0.5" /></label>
+    <div class="chk-grid">
+      <label class="chk"><input id="c-upscaler" type="checkbox" checked /> Own upscaler</label>
+      <label class="chk"><input id="c-compose" type="checkbox" checked /> Compose</label>
+      <label class="chk"><input id="c-bvh" type="checkbox" checked /> <span data-i18n="custom.bvh">BVH miss (NVIDIA anti-crash)</span></label>
+      <label class="chk"><input id="c-sm" type="checkbox" checked /> Smooth Motion</label>
+    </div>
+    <label class="field"><span data-i18n="custom.free">Free variables (K=V;K=V)</span><textarea id="c-extra" rows="3"></textarea></label>
+    <div class="dlg-foot"><button id="c-close" class="pill-outline" data-i18n="common.close">Close</button><button id="c-save" class="pill-pink" data-i18n="common.apply">Apply</button></div>
+  </dialog>
+
+  <!-- ============ DISCLAIMER (every launch) ============ -->
+  <dialog id="dlg-disclaimer" class="disclaimer">
+    <span class="tile big warn"><svg class="ic" data-ic="shield"></svg></span>
+    <h3 data-i18n="disc.title">Before you play</h3>
+    <p data-i18n-html="disc.body">Victory Hub does not provide the game. <strong>Please buy Grand Theft Auto VI on release day to stay within the law.</strong></p>
+    <p class="muted" data-i18n="disc.sub">Only use a copy of the game you own. Victory Hub is not affiliated with Rockstar Games or Take-Two.</p>
+    <div class="dlg-foot"><button id="disc-track" class="pill-outline" data-i18n="disc.track">See PC tracker</button><button id="disc-ok" class="pill-pink" data-i18n="disc.ok">I understand</button></div>
+  </dialog>
+
+  <!-- ============ FIRST LAUNCH ============ -->
+  <div id="onboard" class="onboard hidden">
+    <div class="ob-bg"></div>
+    <div id="ob-card" class="ob-card">
+      <div class="ob-top">
+        <div id="ob-dots" class="ob-dots"><i></i><i></i><i></i><i></i></div>
+        <div class="ob-top-right">
+          <div class="lang-switch" id="ob-lang"><button data-lang="en">EN</button><button data-lang="fr">FR</button></div>
+          <button id="ob-skip" class="link" data-i18n="ob.skip">Skip</button>
+        </div>
+      </div>
+
+      <div class="ob-step" data-step="0">
+        <span class="tile big"><svg class="ic" data-ic="folder"></svg></span>
+        <h3 data-i18n="ob.s0.title">Where is the game installed?</h3>
+        <p class="muted" data-i18n-html="ob.s0.desc">Victory Hub needs the folder that contains <code>game_scarlett_master.exe</code>.</p>
+        <div class="ob-actions">
+          <button id="ob-detect" class="pill-pink sm"><svg class="ic" data-ic="search"></svg><i data-i18n="ob.s0.detect">Detect automatically</i></button>
+          <button id="ob-browse" class="pill-outline sm" data-i18n="common.browseDots">Browse…</button>
+        </div>
+        <div id="ob-game-results" class="pick-list hidden"></div>
+        <div id="ob-game-sel" class="ob-sel hidden"></div>
+      </div>
+
+      <div class="ob-step" data-step="1">
+        <span class="tile big"><svg class="ic" data-ic="layers"></svg></span>
+        <h3 data-i18n="ob.s1.title">VIctory versions</h3>
+        <p class="muted" data-i18n-html="ob.s1.desc">If you already compiled a VIctory fork (folder with <code>Cargo.toml</code>), Victory Hub can import it without rebuilding.</p>
+        <div class="ob-actions">
+          <button id="ob-scan" class="pill-pink sm"><svg class="ic" data-ic="search"></svg><i data-i18n="ob.s1.scan">Search this PC</i></button>
+        </div>
+        <div id="ob-scan-results" class="pick-list hidden"></div>
+        <div class="ob-sub" data-i18n="ob.s1.reco">Recommended for your GPU (PortWatch)</div>
+        <div id="ob-reco" class="pick-list"></div>
+      </div>
+
+      <div class="ob-step" data-step="2">
+        <span class="tile big"><svg class="ic" data-ic="sliders"></svg></span>
+        <h3 data-i18n="ob.s2.title">Pick a preset</h3>
+        <p class="muted" data-i18n-html="ob.s2.desc">A preset sets three things: the <b>emulated console</b> (Series S at 1080p or Series X at 4K), the <b>render scale</b> (lower = more fps but a blurrier image) and <b>Smooth Motion</b> (interpolated frames for smoother motion). You can change it any time in Presets, or tune everything yourself with Custom Settings.</p>
+        <div id="ob-suggest" class="suggest-line hidden"></div>
+        <div id="ob-presets" class="ob-presets"></div>
+      </div>
+
+      <div class="ob-step" data-step="3">
+        <span class="tile big ok"><svg class="ic" data-ic="check"></svg></span>
+        <h3 data-i18n="ob.s3.title">You're all set</h3>
+        <ul id="ob-summary" class="ob-summary"></ul>
+      </div>
+
+      <div class="ob-foot">
+        <button id="ob-back" class="pill-outline sm" data-i18n="common.back">Back</button>
+        <button id="ob-next" class="pill-pink sm">Continue</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ LOADING SCREEN (game launch) ============ -->
+  <div id="boot" class="boot hidden">
+    <div id="boot-art" class="boot-art"></div>
+    <div class="boot-shade"></div>
+    <div class="boot-center">
+      <img src="../assets/logo.svg" class="boot-logo" alt="" />
+      <p id="boot-text">Loading…</p>
+      <div class="bar wide"><i></i></div>
+      <code id="boot-line"></code>
+      <div id="boot-actions" class="btns hidden">
+        <button id="boot-logs" class="pill-outline sm" data-i18n="boot.logs">View log</button>
+        <button id="boot-cancel" class="pill-outline sm" data-i18n="common.cancel">Cancel</button>
+      </div>
+    </div>
+    <p id="boot-tip" class="boot-tip"></p>
+  </div>
+
+  <!-- ============ IN GAME ============ -->
+  <div id="ingame" class="ingame hidden">
+    <div id="ig-art" class="boot-art"></div>
+    <div class="ig-shade"></div>
+    <div class="ig-wrap">
+      <div class="ig-head">
+        <img src="../assets/logo.svg" class="ig-logo" alt="" />
+        <div>
+          <span class="live"><i></i><b data-i18n="ig.live">IN GAME</b></span>
+          <h2 id="ig-version">VIctory</h2>
+          <div id="ig-time" class="ig-time">00:00:00</div>
+        </div>
+      </div>
+      <div class="ig-perf">
+        <div class="perf"><span>FPS</span><strong id="pf-fps">—</strong></div>
+        <div class="perf"><span>ms / frame</span><strong id="pf-ms">—</strong></div>
+        <div class="perf"><span>draws / s</span><strong id="pf-dps">—</strong></div>
+        <div class="perf"><span>draws / frame</span><strong id="pf-dpf">—</strong></div>
+        <div class="perf graph"><canvas id="pf-graph" width="600" height="120"></canvas><small id="pf-avg"></small></div>
+      </div>
+      <div id="ig-specs" class="ig-specs"></div>
+      <div class="ig-foot">
+        <button id="ig-logs-toggle" class="pill-outline" data-i18n="logs.title">Log</button>
+        <button id="ig-kill" class="pill-danger" data-i18n="ig.kill">Close the game</button>
+      </div>
+      <div id="ig-log" class="ig-log hidden"></div>
+    </div>
+  </div>
+
+  <script src="i18n.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

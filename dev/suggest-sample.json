@@ -1,0 +1,1118 @@
+{
+ "fetchedAt": "2026-11-27T10:57:24.893Z",
+ "portwatch": {
+  "updated": "2026-11-27T10:19:47.191Z",
+  "efforts": [
+   {
+    "id": "belobug",
+    "name": "Belobug",
+    "repo": "Belobug/VIctory-Belobug-AMD",
+    "tier": "tracked",
+    "gpu": [
+     "AMD"
+    ],
+    "basedOn": [],
+    "summary": "Belobug's VIctory fork runs on AMD Radeon and is now very playable: about 22 fps on average with no crashes, using about 30 GB of RAM and 12 GB of video memory. Its lit open world plays through missions, with story progress rated 80%, level with CGBJ, and its picture is rated just below DexNom's. Its README hasn't caught up yet: it still reports 5-7 fps.",
+    "highlights": [
+     "Platform: AMD Radeon RX 9070 XT 16 GB, Ryzen 7 9800X3D, 64 GB RAM, Windows 11",
+     "Very playable: about 22 fps on average and no crashes, using about 30 GB of RAM and 12 GB of video memory",
+     "Lit open world with textures, people, vehicles, vegetation, water and sky; its picture is rated just below DexNom's",
+     "Owner reports ray-traced lighting now working on AMD",
+     "Plays through missions; story progress rated 80%, level with CGBJ",
+     "Built on VIctory's main and upstream pull requests"
+    ],
+    "fps": 22,
+    "playable": true,
+    "score": 91.3,
+    "reached": "playable",
+    "stars": 3725,
+    "pushedAt": "2026-11-26T22:30:21Z"
+   },
+   {
+    "id": "cgbj",
+    "name": "CGBJ",
+    "repo": null,
+    "tier": "tracked",
+    "gpu": [],
+    "basedOn": [
+     "marvis",
+     "xcl"
+    ],
+    "summary": "Private VIctory/XCL build, PortWatch-verified. Owner rates story progress at 80%, rendering 0.7 and stability 0.85. It averages 25 fps with 8 GB system RAM and 16 GB VRAM. Its code was public briefly and is offline now.",
+    "highlights": [
+     "Owner ratings: 80% story, rendering 0.7, stability 0.85",
+     "25 fps gameplay average"
+    ],
+    "fps": 25,
+    "playable": true,
+    "score": 89.6,
+    "reached": "playable",
+    "stars": 0,
+    "pushedAt": null
+   },
+   {
+    "id": "notnozy",
+    "name": "NotNozy",
+    "repo": null,
+    "tier": "tracked",
+    "gpu": [
+     "AMD"
+    ],
+    "basedOn": [],
+    "summary": "A private build shown on NotNozy's \"GTA6 Modding Stream\" on Rumble. It looks about the same as AvatarManz's build; the owner rates its story progress at 80%. It runs on an AMD card. Code not public, and what it builds on isn't known.",
+    "highlights": [
+     "Looks about the same as AvatarManz's build, the leader on our board",
+     "Owner rates story progress at 80%",
+     "Runs on an AMD card"
+    ],
+    "fps": 16,
+    "playable": true,
+    "score": 87.1,
+    "reached": "playable",
+    "stars": 0,
+    "pushedAt": null
+   },
+   {
+    "id": "darkworldhm",
+    "name": "darkworldhm",
+    "repo": null,
+    "tier": "tracked",
+    "gpu": [
+     "NVIDIA"
+    ],
+    "basedOn": [
+     "marvis"
+    ],
+    "summary": "A build shown on darkworldhm's Rumble stream on 25 Nov, running GTA VI's free roam at about 12-15 fps, swinging between 5 and 24: the highest frame rate on our board. The owner rates its story progress at 80%, and it hasn't crashed so far. The picture looks alright, with some texture or ray-tracing glitches. Reportedly on an NVIDIA RTX 50-series card. It's built on VIctory, but which fork isn't known. Code not public.",
+    "highlights": [
+     "About 12-15 fps in free roam, up to 24: the highest frame rate on our board",
+     "Owner rates story progress at 80%",
+     "No crashes seen so far"
+    ],
+    "fps": 15,
+    "playable": true,
+    "score": 84.8,
+    "reached": "playable",
+    "stars": 0,
+    "pushedAt": null
+   },
+   {
+    "id": "doomsday",
+    "name": "Doomsday",
+    "repo": null,
+    "tier": "tracked",
+    "gpu": [
+     "AMD",
+     "NVIDIA"
+    ],
+    "basedOn": [],
+    "summary": "A private group's build on JoshuuDev's victory-amd fork of VIctory, verified by PortWatch. It runs GTA VI with ray-traced lighting at about 3-5 fps, almost never crashes, and the owner rates its story progress at 80%. The in-game phone renders really well, and the map menu runs at a higher frame rate. It's built mostly for AMD and also works on NVIDIA, at a lower frame rate. Code not public.",
+    "highlights": [
+     "Ray-traced lighting at about 3-5 fps, verified by PortWatch",
+     "Almost never crashes; owner rates story progress at 80%",
+     "The in-game phone renders really well; the map menu runs at a higher frame rate",
+     "Runs mostly on AMD; also works on NVIDIA at a lower frame rate"
+    ],
+    "fps": 4,
+    "playable": true,
+    "score": 82.1,
+    "reached": "playable",
+    "stars": 0,
+    "pushedAt": null
+   },
+   {
+    "id": "avatarmanz",
+    "name": "AvatarManz",
+    "repo": "avatarmanz/VIctory-7900XTX",
+    "tier": "tracked",
+    "gpu": [
+     "AMD"
+    ],
+    "basedOn": [],
+    "summary": "AvatarManz's fork of VIctory, tuned for speed on an AMD Radeon RX 7900 XTX. It brings victory-fork's, DexNom's and Belobug's work together on VIctory and adds its own speed-ups: the game's draw calls translated on eight threads of its own, frames prepared on a separate thread, and textures uploaded on their own queue. PortWatch has verified it: GTA VI runs at about 16 fps on average in game, with sound, as far into the story as the leading builds. Its README measures 13-22 fps indoors and on the first boat mission, and a 41-minute session without a crash.",
+    "highlights": [
+     "Platform: AMD Radeon RX 7900 XTX, Intel Core i9-12900K, 64 GB RAM, Windows 11",
+     "About 16 fps on average in game, verified by PortWatch. Its README: 13-20 fps indoors in the prologue, 19-22 on the first boat mission, 30 in menus",
+     "41 minutes in one session without a crash (its README); sound works",
+     "Brings victory-fork, DexNom and Belobug together on VIctory, history and credits kept; builds from source, no prebuilt downloads; GPL-3.0-or-later"
+    ],
+    "fps": 16,
+    "playable": true,
+    "score": 81.8,
+    "reached": "playable",
+    "stars": 1893,
+    "pushedAt": "2026-11-27T01:11:22Z"
+   },
+   {
+    "id": "dexnom",
+    "name": "DexNom",
+    "repo": "DexNom/VIctory",
+    "tier": "tracked",
+    "gpu": [
+     "AMD"
+    ],
+    "basedOn": [],
+    "summary": "DexNom Runtime, a fork of VIctory for AMD Radeon, tested on a Radeon RX 7900 XTX. It builds on ZSlayerHQ's victory-world-runtime with its own fixes for shaders, texture streaming and GPU memory. PortWatch has seen it running with ray-traced lighting working, the first AMD build on our board to get it. Its picture is the best-rated on our board, though lighting and materials still have problems, and it plays through missions at about 3-4 fps (about 1 fps with ray tracing on), rarely crashing.",
+    "highlights": [
+     "Platform: AMD Radeon RX 7900 XTX, Windows x64",
+     "Ray-traced lighting working, seen by PortWatch: the first AMD build on our board to get it",
+     "Best-rated picture on our board; plays through missions",
+     "Translates 25,742 of the 25,758 shaders in its test archive; all 2,191 vertex shaders pass Microsoft's DXIL validator (its report)",
+     "Builds from source with its own Setup.cmd; no prebuilt downloads; GPL-3.0"
+    ],
+    "fps": 3,
+    "playable": true,
+    "score": 77.4,
+    "reached": "playable",
+    "stars": 1335,
+    "pushedAt": "2026-11-26T23:11:14Z"
+   },
+   {
+    "id": "suri",
+    "name": "suri",
+    "repo": null,
+    "tier": "tracked",
+    "gpu": [],
+    "basedOn": [
+     "victory-gta6"
+    ],
+    "summary": "A private build on hyphennn's victory-fork of VIctory. PortWatch confirmed a player moving around Lucia's prologue at about 3 fps; the owner now rates its story progress at 80%. Code is not public.",
+    "highlights": [
+     "PortWatch confirmed a player moving around, at about 3 fps",
+     "Owner rates story progress at 80%"
+    ],
+    "fps": 3,
+    "playable": true,
+    "score": 73.8,
+    "reached": "playable",
+    "stars": 0,
+    "pushedAt": null
+   },
+   {
+    "id": "kelvaroq",
+    "name": "Kelvaroq",
+    "repo": "stellarr-studio/kelvaroq",
+    "tier": "tracked",
+    "gpu": [
+     "NVIDIA"
+    ],
+    "basedOn": [
+     "marvis",
+     "victory-gta6"
+    ],
+    "summary": "Kelvaroq is a public Rust runtime built on VIctory and victory-fork. It adds rendering patches and measured submission improvements, and runs GTA VI through the prologue and first mission.",
+    "highlights": [
+     "Public source under GPL-3.0, with pinned upstream revisions and a documented patch series",
+     "The prologue is playable at about 10 fps, with 7-8 fps in heavier views",
+     "An external 36-minute RTX 4090 playtest reached the first mission without a crash"
+    ],
+    "fps": 10,
+    "playable": true,
+    "score": 68.8,
+    "reached": "playable",
+    "stars": 391,
+    "pushedAt": "2026-11-27T09:40:56Z"
+   },
+   {
+    "id": "victory-gta6",
+    "name": "hyphennn",
+    "repo": "fxceless/victory-fork",
+    "tier": "tracked",
+    "gpu": [
+     "NVIDIA"
+    ],
+    "basedOn": [],
+    "summary": "hyphennn's fork of VIctory (formerly victory-gta6), with his own rendering and speed fixes. On his Rumble streams the prologue plays with ray-traced lighting, detailed textures and hair at about 3 fps; the README still lists shadows as black. Self-reported.",
+    "highlights": [
+     "Streams show the prologue with ray-traced lighting, detailed textures and hair",
+     "README: the first gameplay scene renders, with HUD, pause menu and pad input working",
+     "Its own fixes to meshlet culling, descriptor tables and untranslated shaders, on top of VIctory"
+    ],
+    "fps": 3,
+    "playable": true,
+    "score": 59.8,
+    "reached": "playable",
+    "stars": 3317,
+    "pushedAt": "2026-11-27T05:28:09Z"
+   },
+   {
+    "id": "vitoriabr",
+    "name": "Uilian",
+    "repo": "uiliannn/VItoriaBr",
+    "tier": "tracked",
+    "gpu": [
+     "NVIDIA"
+    ],
+    "basedOn": [],
+    "summary": "Uilian's VItoriaBr, built on hyphennn's victory-fork with his own NVIDIA work and streamed live on YouTube. On stream it reaches Jason's first mission, \"Gone Fishing\", with poor rendering, up to 4 fps and few crashes.",
+    "highlights": [
+     "Reaches Jason's first mission, \"Gone Fishing\", on his live streams",
+     "Few crashes on stream",
+     "Menus, intro and saves at 30 fps on an NVIDIA RTX 5060 Ti (README)"
+    ],
+    "fps": 4,
+    "playable": true,
+    "score": 59.6,
+    "reached": "playable",
+    "stars": 233,
+    "pushedAt": "2026-11-26T04:09:11Z"
+   },
+   {
+    "id": "marvis",
+    "name": "VIctory",
+    "repo": "Marvisak/VIctory",
+    "tier": "tracked",
+    "gpu": [
+     "AMD"
+    ],
+    "basedOn": [],
+    "summary": "Marvis's Rust layer runs GTA VI natively. The owner reports controlled gameplay is now reachable, though the build remains unstable; the README still says it is not playable and reports about 1 fps in the world.",
+    "highlights": [
+     "README reports first-boot screens, intro video, start screen and saves working at 30 fps",
+     "Intro cutscene drawn textured and lit, with hair, sky and depth of field",
+     "Owner reports player-controlled gameplay is now reachable, but remains unstable"
+    ],
+    "fps": 1,
+    "playable": true,
+    "score": 50.3,
+    "reached": "playable",
+    "stars": 13568,
+    "pushedAt": "2026-11-25T23:27:48Z"
+   },
+   {
+    "id": "xcl",
+    "name": "XCL",
+    "repo": "xcl-dev/xcl",
+    "tier": "tracked",
+    "gpu": [
+     "AMD",
+     "NVIDIA"
+    ],
+    "basedOn": [],
+    "summary": "Wine-style layer running game code natively. On its main branch GTA VI gets past its menus into the world for several testers, but the screen stays on a loading spinner and a GPU watchdog ends the run. Unverified.",
+    "highlights": [
+     "Several testers' runs reach GTA VI's world: the game's own state reads \"Game Running\", peds and vehicles spawned",
+     "Menus at 30 fps; past them the intro video plays and the world streams in",
+     "All 26,698 RDNA2 programs in GTA VI's shader pack become HLSL; samples compile to DXIL"
+    ],
+    "fps": 0,
+    "playable": false,
+    "score": 35,
+    "reached": "menu",
+    "stars": 8650,
+    "pushedAt": "2026-11-27T09:05:24Z"
+   },
+   {
+    "id": "five-star-recomp",
+    "name": "Five Star Recomp",
+    "repo": "ThatRecompDev/five-star-recomp",
+    "tier": "watchlist",
+    "gpu": [],
+    "basedOn": [],
+    "summary": "C# layer and toolkit for GTA VI. It reports the game loading story mode and playing the opening cutscene's title cards, dialogue and sound at 30 fps, but the cutscene's 3D world doesn't draw yet. Self-reported; no capture.",
+    "highlights": [
+     "Reports story mode loading and the opening cutscene's cards, dialogue and sound at 30 fps",
+     "First-run screens answered by scripted gamepad input; later boots skip them using saved settings",
+     "Translator marks unsupported instructions as failures instead of faking them"
+    ],
+    "fps": 0,
+    "playable": false,
+    "score": 30,
+    "reached": "menu",
+    "stars": 231,
+    "pushedAt": "2026-11-27T08:47:20Z"
+   },
+   {
+    "id": "keylime",
+    "name": "keylime",
+    "repo": "ethan00013/keylime",
+    "tier": "watchlist",
+    "gpu": [],
+    "basedOn": [],
+    "summary": "A C++20 runtime written from scratch, with Vulkan graphics and its own RDNA2-to-SPIR-V translator. It reports GTA VI's intro and main menu at 30 fps and the world loading into the opening cutscene, which doesn't draw yet. Self-reported.",
+    "highlights": [
+     "README: GTA VI boots natively, with intro and main menu at a locked 30 fps",
+     "World loads after the menu into the opening cutscene, with its audio",
+     "Its own code throughout, not a VIctory or XCL fork"
+    ],
+    "fps": 0,
+    "playable": false,
+    "score": 30,
+    "reached": "menu",
+    "stars": 5,
+    "pushedAt": "2026-11-25T21:52:57Z"
+   },
+   {
+    "id": "xbox2windows",
+    "name": "Xbox2Windows",
+    "repo": "R0Y00/Xbox2Windows",
+    "tier": "watchlist",
+    "gpu": [
+     "NVIDIA",
+     "AMD",
+     "Intel"
+    ],
+    "basedOn": [],
+    "summary": "Static recompilation research turning Xbox Series code and shaders into Windows C++ and DXIL, with over 50 contributors. Footage the project shared shows GTA VI's menus, unstable. Its README now reports a modified diagnostic exe playing the intro and setup text; the original exe and the menus remain unverified.",
+    "highlights": [
+     "Footage the project shared shows GTA VI's menus on PC, though runs are unstable",
+     "The main exe reaches D3D12 pipeline creation in the maintainer's diagnostic runs",
+     "851 of 12,101 GTA VI pixel shaders (7%) match controlled test output on RTX and WARP"
+    ],
+    "fps": 0,
+    "playable": false,
+    "score": 25,
+    "reached": "boots",
+    "stars": 1997,
+    "pushedAt": "2026-11-27T10:17:16Z"
+   },
+   {
+    "id": "port-of-the-americas",
+    "name": "Port of the Americas",
+    "repo": "Steinkoloss/port-of-the-americas",
+    "tier": "watchlist",
+    "gpu": [
+     "AMD"
+    ],
+    "basedOn": [],
+    "summary": "Linux layer that runs GTA VI's own exe under Proton with replacement console DLLs on a patched vkd3d-proton. Its repo shows the player-selection prompt and loading screens; the world draws black. Shader translation leans on Leonida's. Self-reported.",
+    "highlights": [
+     "Captures in the repo show GTA VI's player-selection prompt and loading screens on Linux",
+     "Own replacement DLLs for memory, runtime, DirectStorage, input and audio",
+     "Detailed run log for each test, with commit and settings"
+    ],
+    "fps": 0,
+    "playable": false,
+    "score": 25,
+    "reached": "boots",
+    "stars": 14,
+    "pushedAt": "2026-11-25T00:01:01Z"
+   },
+   {
+    "id": "tuxbox",
+    "name": "TuxBox",
+    "repo": "brcly/TuxBox",
+    "tier": "watchlist",
+    "gpu": [
+     "NVIDIA"
+    ],
+    "basedOn": [],
+    "summary": "Native-first layer for unpacked Xbox Series games, tested mostly on Linux through Proton. GTA VI reported its own state as \"Game Running\" in the story intro before crashing after about ten minutes, but no picture past the player-selection prompt is shown. Self-reported.",
+    "highlights": [
+     "A recorded GTA VI run reached the story intro script (\"Game Running\", frame 10,146) before crashing",
+     "The Matrix Awakens reached the highway chase and open city in Linux tests at reduced settings",
+     "Ships a small test game (Lanes) that uses its Xbox graphics, memory and input libraries"
+    ],
+    "fps": 0,
+    "playable": false,
+    "score": 20,
+    "reached": "boots",
+    "stars": 394,
+    "pushedAt": "2026-11-27T09:37:35Z"
+   },
+   {
+    "id": "gta6-boottest",
+    "name": "GTA6-BootTest",
+    "repo": "OnlyMoisties/GTA6-BootTest",
+    "tier": "watchlist",
+    "gpu": [
+     "AMD"
+    ],
+    "basedOn": [],
+    "summary": "C stand-in DLLs and a debugger harness that run GTA VI's exe on Windows through its frame loop. It says the first UI screen now draws on a PC GPU, but shows no capture yet. Self-reported.",
+    "highlights": [
+     "GTA VI's exe streams its archives and runs its frame loop with stand-in DLLs",
+     "Detailed public report of the console DLLs and calls the exe needs"
+    ],
+    "fps": 0,
+    "playable": false,
+    "score": 10,
+    "reached": "loads",
+    "stars": 45,
+    "pushedAt": "2026-11-24T01:09:59Z"
+   },
+   {
+    "id": "percyscarlett",
+    "name": "PercyScarlett",
+    "repo": "rpatty-dev/PercyScarlett",
+    "tier": "watchlist",
+    "gpu": [
+     "NVIDIA"
+    ],
+    "basedOn": [],
+    "summary": "Rust layer with stand-in system DLLs and an early shader recompiler. GTA VI now runs to a frame loop of black frames, then the GPU hangs. Its shader path still uses stand-ins, and its stage counts don't match other projects'.",
+    "highlights": [
+     "GTA VI's own code runs to a frame loop and its first presents (black frames)",
+     "README reports Minecraft's Scarlett build reaching in-game"
+    ],
+    "fps": 0,
+    "playable": false,
+    "score": 10,
+    "reached": "loads",
+    "stars": 44,
+    "pushedAt": "2026-11-25T09:58:34Z"
+   },
+   {
+    "id": "palmetto",
+    "name": "Palmetto",
+    "repo": "luizwidmer/palmetto",
+    "tier": "watchlist",
+    "gpu": [
+     "NVIDIA"
+    ],
+    "basedOn": [],
+    "summary": "Open continuation of Leonida after its repo went private. It reports GTA VI's exe running past 300 s, executing its draws and presenting to its own window, but every frame reads back black. Self-reported, one RTX 4090.",
+    "highlights": [
+     "Carries Leonida's code forward with history and credit kept",
+     "Each boot stop of GTA VI's exe is written up with what cleared it"
+    ],
+    "fps": 0,
+    "playable": false,
+    "score": 10,
+    "reached": "loads",
+    "stars": 19,
+    "pushedAt": "2026-11-27T10:11:18Z"
+   },
+   {
+    "id": "gta6-compat-layer",
+    "name": "GTA6-COMPAT-LAYER (ScarlettCompat)",
+    "repo": "SSTGxf/ScarlettCompat",
+    "tier": "watchlist",
+    "gpu": [
+     "AMD"
+    ],
+    "basedOn": [],
+    "summary": "C++ layer with its own PE loader and Xbox function registry. Its README now reports GTA VI's exe loading with all 587 imports and running its startup into pipeline creation over 113 boots; no frame yet. Self-reported.",
+    "highlights": [
+     "Reports GTA VI's exe loading with all 587 imports resolved and its init succeeding",
+     "Labels each Xbox function it covers as implemented, stub or missing"
+    ],
+    "fps": 0,
+    "playable": false,
+    "score": 10,
+    "reached": "loads",
+    "stars": 8,
+    "pushedAt": "2026-11-26T22:55:43Z"
+   },
+   {
+    "id": "xbox-emulator",
+    "name": "xbox-emulator",
+    "repo": "omonkeyz/xbox-emulator",
+    "tier": "watchlist",
+    "gpu": [],
+    "basedOn": [],
+    "summary": "Rust runtime that runs dumped Xbox Series builds as normal Windows processes, continuing the TomBox project. It reports Trackmania races driving at about 60 fps and Terraria reaching its world, plus Fortnite's lobby. Self-reported.",
+    "highlights": [
+     "Reports Trackmania races driving at ~60 fps with keyboard and controller",
+     "Reports Terraria reaching its world at 60 fps; Fortnite boots to the Battle Royale lobby",
+     "Already examined GTA VI's 26,503 shaders: a 4,000-shader sample disassembles cleanly"
+    ],
+    "fps": 0,
+    "playable": false,
+    "score": 6.5,
+    "reached": "groundwork",
+    "stars": 1853,
+    "pushedAt": "2026-11-25T13:47:56Z"
+   },
+   {
+    "id": "scarlettx",
+    "name": "ScarlettX",
+    "repo": "Freminet/ScarlettX",
+    "tier": "watchlist",
+    "gpu": [],
+    "basedOn": [],
+    "summary": "Clean-room high-level emulator of the Scarlett OS and GDK runtime. It reports two retail Xbox Series games, Concept Destruction and Unicorn Overlord, playable on Windows.",
+    "highlights": [
+     "Concept Destruction and Unicorn Overlord reported playable on a hardware GPU",
+     "281 of 422 tracked functions done; 42 of 46 Concept Destruction bring-up milestones",
+     "Controller input, audio output and saves work in Concept Destruction"
+    ],
+    "fps": 0,
+    "playable": false,
+    "score": 5.2,
+    "reached": "groundwork",
+    "stars": 267,
+    "pushedAt": "2026-11-22T10:38:07Z"
+   },
+   {
+    "id": "openscarlett-ce",
+    "name": "OpenScarlett (Community Edition)",
+    "repo": "OpenCommunityEdition/OpenScarlett",
+    "tier": "watchlist",
+    "gpu": [
+     "NVIDIA",
+     "Intel"
+    ],
+    "basedOn": [],
+    "summary": "AGPL C++ layer, separate from the other OpenScarlett, that swaps console DLLs for PC Direct3D 12 ones and translates console GPU code. It reports Minecraft Preview playable at about 60 fps, and an unnamed newer retail game reaching its start screen. Self-reported; no GTA VI credit until it names the game's files.",
+    "highlights": [
+     "Reports Minecraft Preview playable at ~60 fps on Windows and Linux, with video",
+     "Reports The Matrix Awakens running menus and the opening chase at ~20 fps",
+     "Its shader translator stops on instructions it doesn't know instead of faking them"
+    ],
+    "fps": 0,
+    "playable": false,
+    "score": 4.9,
+    "reached": "groundwork",
+    "stars": 95,
+    "pushedAt": "2026-11-25T09:45:19Z"
+   },
+   {
+    "id": "openscarlett",
+    "name": "OpenScarlett",
+    "repo": "californiaAlmonds/OpenScarlett",
+    "tier": "watchlist",
+    "gpu": [
+     "NVIDIA",
+     "Intel"
+    ],
+    "basedOn": [],
+    "summary": "MIT-licensed C++20 translation layer targeting D3D12 and Vulkan. It now claims 17 boot stops cleared on a retail title it doesn't name, with no run record or frame shown, so no GTA VI milestone yet.",
+    "highlights": [
+     "Six unmodified Microsoft Scarlett samples run live at 4K",
+     "Reports 775 of 779 RDNA2 opcodes checked on a real GPU",
+     "Runs a homebrew Freedoom port at 60 FPS; 79 automated tests pass"
+    ],
+    "fps": 0,
+    "playable": false,
+    "score": 4.5,
+    "reached": "groundwork",
+    "stars": 108,
+    "pushedAt": "2026-11-26T16:17:31Z"
+   },
+   {
+    "id": "scarlett-layer",
+    "name": "scarlett-layer",
+    "repo": "jadeowaowa/scarlett-layer",
+    "tier": "watchlist",
+    "gpu": [
+     "NVIDIA"
+    ],
+    "basedOn": [],
+    "summary": "Loader plus injected hook DLL that redirects console-only calls to Windows shims, with its own d3d12_xs wrapper and shader lifter. It reports Terraria's GDK build rendering its menus with audio; no gameplay yet.",
+    "highlights": [
+     "Reports Terraria (unpacked GDK build) booting to clean menus with audio",
+     "loader.exe starts a title suspended, rewrites its imports and injects a hook DLL",
+     "Microsoft's desktop GDK SimpleTriangle sample boots, renders and exits through it"
+    ],
+    "fps": 0,
+    "playable": false,
+    "score": 3.4,
+    "reached": "groundwork",
+    "stars": 46,
+    "pushedAt": "2026-11-24T00:30:36Z"
+   },
+   {
+    "id": "xvalkyrie",
+    "name": "XValkyrie",
+    "repo": "sammwyy/xvalkyrie",
+    "tier": "watchlist",
+    "gpu": [],
+    "basedOn": [],
+    "summary": "Wine-style C++ layer for Xbox One and Series titles with native code and RDNA2-to-HLSL shaders. It now calls Minecraft Preview and Unicorn Overlord playable, though its Minecraft note describes only the main menu. Unverified.",
+    "highlights": [
+     "All 40 public GDK samples that build for Series draw their picture",
+     "Its shader translator stops on instructions it doesn't know instead of faking them",
+     "Xbox One titles reach their menus and scenes with gamepad input"
+    ],
+    "fps": 0,
+    "playable": false,
+    "score": 2.9,
+    "reached": "groundwork",
+    "stars": 236,
+    "pushedAt": "2026-11-26T21:35:38Z"
+   },
+   {
+    "id": "anyxboxx",
+    "name": "AnyXboxX",
+    "repo": "LooperSalty/AnyXboxX",
+    "tier": "watchlist",
+    "gpu": [
+     "NVIDIA",
+     "AMD"
+    ],
+    "basedOn": [],
+    "summary": "French-language prototype: GDK runtime emulation on Unicorn, plus a Wine-style native mode that runs small GDK test games. Its GTA VI results (world at about 5 fps, cutscenes, a contributor's report of the first two missions) come from victory-fork's code, now copied into the repo, so they earn it no milestone.",
+    "highlights": [
+     "All 16 DLLs of the Scarlett package initialise with zero unemulated calls",
+     "Runs the free SimpleTriangle and SDL3 testgdk games natively",
+     "With Leonida's translator, 51 of the package's 52 ray-tracing builder shaders translate"
+    ],
+    "fps": 0,
+    "playable": false,
+    "score": 2.5,
+    "reached": "groundwork",
+    "stars": 469,
+    "pushedAt": "2026-11-27T02:51:06Z"
+   },
+   {
+    "id": "gtavi-recomp",
+    "name": "GTAVI-Recomp",
+    "repo": "JamesCicada/GTAVI-Recomp",
+    "tier": "watchlist",
+    "gpu": [],
+    "basedOn": [],
+    "summary": "Targets the PS5 build through AnyPS5 and will not work from leaked files, so game research is blocked. Work continues on AnyPS5 itself.",
+    "highlights": [
+     "75 of 138 roadmap tasks done, mostly inherited from AnyPS5"
+    ],
+    "fps": 0,
+    "playable": false,
+    "score": 2.1,
+    "reached": "groundwork",
+    "stars": 78,
+    "pushedAt": "2026-11-25T12:51:20Z"
+   },
+   {
+    "id": "xlaunchvi",
+    "name": "XlaunchVI",
+    "repo": "JPTuba9/xlaunch-vi",
+    "tier": "watchlist",
+    "gpu": [
+     "NVIDIA"
+    ],
+    "basedOn": [],
+    "summary": "Multi-contributor C++ layer with a PE loader, a D3D12 backend and an RDNA2 shader translator that matches AMD-compiled test shaders bit for bit. Most code sits in open pull requests, and no Xbox title has run.",
+    "highlights": [
+     "Reports 12 of 12 AMD-compiled compute shaders matching CPU results bit for bit",
+     "Its translator refuses instructions it doesn't support instead of faking them",
+     "Decoder tables checked against AMD's official RDNA2 instruction spec"
+    ],
+    "fps": 0,
+    "playable": false,
+    "score": 1.4,
+    "reached": "groundwork",
+    "stars": 10,
+    "pushedAt": "2026-11-25T18:27:10Z"
+   },
+   {
+    "id": "dedsec",
+    "name": "DedSec",
+    "repo": "Hylanderry/DedSec",
+    "tier": "watchlist",
+    "gpu": [
+     "NVIDIA"
+    ],
+    "basedOn": [],
+    "summary": "Portuguese-language GTA VI port targeting DirectX 12 with an RDNA2-to-HLSL translator. Most of its files sit at the same paths as Leonida's, 86 of them identical, and its README doesn't credit Leonida. It does not boot.",
+    "highlights": [
+     "Extracts and disassembles all 26,503 GTA VI shaders",
+     "RDNA2 to HLSL translator claims all 1,630 instruction forms"
+    ],
+    "fps": 0,
+    "playable": false,
+    "score": 1.2,
+    "reached": "groundwork",
+    "stars": 15,
+    "pushedAt": "2026-11-23T22:48:15Z"
+   },
+   {
+    "id": "xbgtasix",
+    "name": "Xbgtasix",
+    "repo": "ljm-233/Xbgtasix",
+    "tier": "watchlist",
+    "gpu": [],
+    "basedOn": [],
+    "summary": "Chinese-language layer that places stand-in xgameruntime, xmem and d3d12_xs DLLs next to an executable, plus sourced research notes on the archive, shader and texture formats.",
+    "highlights": [
+     "15-step test ladder from import binding to DXR ray tracing and a real asset render",
+     "17 research notes on RPF9 archives, the shader corpus and texture pools",
+     "Reports all 16 of GTA VI's side DLLs loading against its stand-ins (unchecked here)"
+    ],
+    "fps": 0,
+    "playable": false,
+    "score": 1.2,
+    "reached": "groundwork",
+    "stars": 4,
+    "pushedAt": "2026-11-26T12:52:16Z"
+   },
+   {
+    "id": "anyxboxseries",
+    "name": "AnyXboxSeries",
+    "repo": "edupode/anyxboxseries",
+    "tier": "watchlist",
+    "gpu": [
+     "NVIDIA"
+    ],
+    "basedOn": [],
+    "summary": "GTA VI-only translation layer with a PE mapper borrowed from Xbox2Windows, an early scalar shader lifter and a sample game that tests presentation and input.",
+    "highlights": [
+     "Sample game presents frames on an RTX 5070 Ti Laptop and WARP",
+     "PE mapper runs a synthetic test executable",
+     "Lifts some RDNA2 scalar instructions to HLSL"
+    ],
+    "fps": 0,
+    "playable": false,
+    "score": 1,
+    "reached": "groundwork",
+    "stars": 3,
+    "pushedAt": "2026-11-25T06:43:07Z"
+   },
+   {
+    "id": "scarab",
+    "name": "SCARAB",
+    "repo": "p-portela/SCARAB",
+    "tier": "watchlist",
+    "gpu": [],
+    "basedOn": [],
+    "summary": "Found that the console d3d12_xs uses the same 28 interface IDs as PC D3D12, so standard calls can be forwarded and only the console extensions need building.",
+    "highlights": [
+     "28 of 28 shared D3D12 interface IDs are byte-identical"
+    ],
+    "fps": 0,
+    "playable": false,
+    "score": 1,
+    "reached": "groundwork",
+    "stars": 2,
+    "pushedAt": "2026-11-23T12:24:22Z"
+   },
+   {
+    "id": "g6recomp",
+    "name": "G6Recomp",
+    "repo": "Kajcsi/G6Recomp",
+    "tier": "watchlist",
+    "gpu": [],
+    "basedOn": [],
+    "summary": "Carefully tested C++ loader and console-runtime rewrite for GTA VI, with its own code throughout. The game's side DLLs initialise under it; shaders are only decoded so far and there is no graphics layer yet.",
+    "highlights": [
+     "Reports GTA VI's side DLLs initialising under its loader",
+     "Every loader change is tested on original fixture DLLs, with Windows behaviour measured",
+     "Unimplemented calls fail with documented errors instead of pretending to succeed"
+    ],
+    "fps": 0,
+    "playable": false,
+    "score": 0.7,
+    "reached": "groundwork",
+    "stars": 14,
+    "pushedAt": "2026-11-24T07:52:34Z"
+   },
+   {
+    "id": "anybox",
+    "name": "AnyBox",
+    "repo": "Dark3581/AnyBox",
+    "tier": "watchlist",
+    "gpu": [],
+    "basedOn": [],
+    "summary": "Relinks GDK executables against reimplemented system libraries, AnyPS5-style. The pipeline works end to end on a test title.",
+    "highlights": [
+     "Relinker, library build and run reports work on a test title"
+    ],
+    "fps": 0,
+    "playable": false,
+    "score": 0.7,
+    "reached": "groundwork",
+    "stars": 4,
+    "pushedAt": "2026-11-26T19:46:18Z"
+   },
+   {
+    "id": "grandtheftxbox",
+    "name": "GrandTheftXbox",
+    "repo": "zohaiblazuli/GrandTheftXbox",
+    "tier": "watchlist",
+    "gpu": [],
+    "basedOn": [],
+    "summary": "Wine-style layer planned for Series and One titles. Sits between milestones 0 and 1, and has been quiet since Nov 20.",
+    "highlights": [
+     "Replacement xgameruntime.dll runs a GDK sample program"
+    ],
+    "fps": 0,
+    "playable": false,
+    "score": 0.3,
+    "reached": "groundwork",
+    "stars": 5,
+    "pushedAt": "2026-11-20T09:35:39Z"
+   },
+   {
+    "id": "seriesx-emulator",
+    "name": "SeriesX Emulator",
+    "repo": "anrq0/SeriesX-Emulator",
+    "tier": "watchlist",
+    "gpu": [
+     "AMD"
+    ],
+    "basedOn": [],
+    "summary": "C++ emulator that interprets x86-64 code instead of running it natively, with a launcher and seven XGameRuntime functions. Only programs it builds itself run; it says no commercial game works.",
+    "highlights": [
+     "Decodes 627 of the 1,153 RDNA2 instructions and runs 43 on a test interpreter",
+     "Its status page counts every API and instruction as stub, partial or validated"
+    ],
+    "fps": 0,
+    "playable": false,
+    "score": 0.3,
+    "reached": "groundwork",
+    "stars": 4,
+    "pushedAt": "2026-11-25T17:03:56Z"
+   },
+   {
+    "id": "scarlett-windows-compat",
+    "name": "Scarlett Windows Compat",
+    "repo": "ProhorovIlja/NativeX-Runtime",
+    "tier": "watchlist",
+    "gpu": [],
+    "basedOn": [],
+    "summary": "Clean-room test programs for how Game Core software meets Windows, covering loading, memory, presentation and input, plus a radar that watches other projects.",
+    "highlights": [
+     "Executable inspection, memory, D3D12 and input tests pass in CI",
+     "Built another project's loader from source and ran its own test programs through it"
+    ],
+    "fps": 0,
+    "playable": false,
+    "score": 0.1,
+    "reached": "groundwork",
+    "stars": 3,
+    "pushedAt": "2026-11-25T06:00:33Z"
+   }
+  ]
+ },
+ "top": [
+  {
+   "id": "belobug",
+   "name": "Belobug",
+   "repo": "Belobug/VIctory-Belobug-AMD",
+   "tier": "tracked",
+   "gpu": [
+    "AMD"
+   ],
+   "basedOn": [],
+   "summary": "Belobug's VIctory fork runs on AMD Radeon and is now very playable: about 22 fps on average with no crashes, using about 30 GB of RAM and 12 GB of video memory. Its lit open world plays through missions, with story progress rated 80%, level with CGBJ, and its picture is rated just below DexNom's. Its README hasn't caught up yet: it still reports 5-7 fps.",
+   "highlights": [
+    "Platform: AMD Radeon RX 9070 XT 16 GB, Ryzen 7 9800X3D, 64 GB RAM, Windows 11",
+    "Very playable: about 22 fps on average and no crashes, using about 30 GB of RAM and 12 GB of video memory",
+    "Lit open world with textures, people, vehicles, vegetation, water and sky; its picture is rated just below DexNom's",
+    "Owner reports ray-traced lighting now working on AMD",
+    "Plays through missions; story progress rated 80%, level with CGBJ",
+    "Built on VIctory's main and upstream pull requests"
+   ],
+   "fps": 22,
+   "playable": true,
+   "score": 91.3,
+   "reached": "playable",
+   "stars": 3725,
+   "pushedAt": "2026-11-26T22:30:21Z"
+  },
+  {
+   "id": "avatarmanz",
+   "name": "AvatarManz",
+   "repo": "avatarmanz/VIctory-7900XTX",
+   "tier": "tracked",
+   "gpu": [
+    "AMD"
+   ],
+   "basedOn": [],
+   "summary": "AvatarManz's fork of VIctory, tuned for speed on an AMD Radeon RX 7900 XTX. It brings victory-fork's, DexNom's and Belobug's work together on VIctory and adds its own speed-ups: the game's draw calls translated on eight threads of its own, frames prepared on a separate thread, and textures uploaded on their own queue. PortWatch has verified it: GTA VI runs at about 16 fps on average in game, with sound, as far into the story as the leading builds. Its README measures 13-22 fps indoors and on the first boat mission, and a 41-minute session without a crash.",
+   "highlights": [
+    "Platform: AMD Radeon RX 7900 XTX, Intel Core i9-12900K, 64 GB RAM, Windows 11",
+    "About 16 fps on average in game, verified by PortWatch. Its README: 13-20 fps indoors in the prologue, 19-22 on the first boat mission, 30 in menus",
+    "41 minutes in one session without a crash (its README); sound works",
+    "Brings victory-fork, DexNom and Belobug together on VIctory, history and credits kept; builds from source, no prebuilt downloads; GPL-3.0-or-later"
+   ],
+   "fps": 16,
+   "playable": true,
+   "score": 81.8,
+   "reached": "playable",
+   "stars": 1893,
+   "pushedAt": "2026-11-27T01:11:22Z"
+  },
+  {
+   "id": "dexnom",
+   "name": "DexNom",
+   "repo": "DexNom/VIctory",
+   "tier": "tracked",
+   "gpu": [
+    "AMD"
+   ],
+   "basedOn": [],
+   "summary": "DexNom Runtime, a fork of VIctory for AMD Radeon, tested on a Radeon RX 7900 XTX. It builds on ZSlayerHQ's victory-world-runtime with its own fixes for shaders, texture streaming and GPU memory. PortWatch has seen it running with ray-traced lighting working, the first AMD build on our board to get it. Its picture is the best-rated on our board, though lighting and materials still have problems, and it plays through missions at about 3-4 fps (about 1 fps with ray tracing on), rarely crashing.",
+   "highlights": [
+    "Platform: AMD Radeon RX 7900 XTX, Windows x64",
+    "Ray-traced lighting working, seen by PortWatch: the first AMD build on our board to get it",
+    "Best-rated picture on our board; plays through missions",
+    "Translates 25,742 of the 25,758 shaders in its test archive; all 2,191 vertex shaders pass Microsoft's DXIL validator (its report)",
+    "Builds from source with its own Setup.cmd; no prebuilt downloads; GPL-3.0"
+   ],
+   "fps": 3,
+   "playable": true,
+   "score": 77.4,
+   "reached": "playable",
+   "stars": 1335,
+   "pushedAt": "2026-11-26T23:11:14Z"
+  }
+ ],
+ "forks": [
+  {
+   "repo": "denderdim/VIctory-denderdim-NVIDIA",
+   "url": "https://github.com/denderdim/VIctory-denderdim-NVIDIA",
+   "stars": 9,
+   "forks": 0,
+   "desc": "VIctory fork for NVIDIA GeForce (WIP), based on hyphennn's victory-fork: run GTA VI (Xbox Series) natively on Windows from your own files. Target: 30 fps on RTX 5070. No game files included.",
+   "pushedAt": "2026-11-25T18:34:14Z",
+   "lang": "Rust",
+   "parent": "Belobug/VIctory-Belobug-AMD",
+   "gpu": [
+    "NVIDIA"
+   ]
+  },
+  {
+   "repo": "XaviFortes/VIctory-RDNA",
+   "url": "https://github.com/XaviFortes/VIctory-RDNA",
+   "stars": 11,
+   "forks": 1,
+   "desc": "Goal: an Xbox Series title (your own dump) at a stable 30+ fps on PC without ray tracing, then higher. Porting, not emulating: renderer patches + ahead-of-time shaders, RX 7900 XTX first. No game files.",
+   "pushedAt": "2026-11-27T10:52:20Z",
+   "lang": "Rust",
+   "parent": "avatarmanz/VIctory-7900XTX",
+   "gpu": [
+    "AMD"
+   ]
+  },
+  {
+   "repo": "zeex64/VIctory-7900XTX",
+   "url": "https://github.com/zeex64/VIctory-7900XTX",
+   "stars": 6,
+   "forks": 0,
+   "desc": "VIctory (Xbox Series compatibility layer) tuned for AMD RX 7900 XTX: faster preparing, texture read-back, findings. No game files.",
+   "pushedAt": "2026-11-26T06:02:42Z",
+   "lang": "Rust",
+   "parent": "avatarmanz/VIctory-7900XTX",
+   "gpu": [
+    "AMD"
+   ]
+  },
+  {
+   "repo": "Rubenpannen/VIctory-RTX5070",
+   "url": "https://github.com/Rubenpannen/VIctory-RTX5070",
+   "stars": 6,
+   "forks": 1,
+   "desc": "VIctory (Xbox Series compatibility layer) tuned for NVIDIA RTX 5070: faster preparing, texture read-back, findings. No game files.",
+   "pushedAt": "2026-11-26T23:31:27Z",
+   "lang": "Rust",
+   "parent": "avatarmanz/VIctory-7900XTX",
+   "gpu": [
+    "NVIDIA"
+   ]
+  }
+ ],
+ "search": [
+  {
+   "repo": "Marvisak/VIctory",
+   "url": "https://github.com/Marvisak/VIctory",
+   "stars": 13590,
+   "forks": 2304,
+   "desc": "An attempt at running GTA VI on PC",
+   "pushedAt": "2026-11-25T23:27:48Z",
+   "lang": "Rust",
+   "query": "victory language:rust",
+   "gpu": []
+  },
+  {
+   "repo": "Belobug/VIctory-Belobug-AMD",
+   "url": "https://github.com/Belobug/VIctory-Belobug-AMD",
+   "stars": 3757,
+   "forks": 1099,
+   "desc": "",
+   "pushedAt": "2026-11-26T22:30:21Z",
+   "lang": "Rust",
+   "query": "victory language:rust",
+   "gpu": [
+    "AMD"
+   ]
+  },
+  {
+   "repo": "fxceless/victory-fork",
+   "url": "https://github.com/fxceless/victory-fork",
+   "stars": 3319,
+   "forks": 1001,
+   "desc": "Work-in-progress fork of VIctory: getting an Xbox Series title to render and run on a Windows PC. No game files.",
+   "pushedAt": "2026-11-27T05:28:09Z",
+   "lang": "Rust",
+   "query": "victory language:rust",
+   "gpu": []
+  },
+  {
+   "repo": "avatarmanz/VIctory-7900XTX",
+   "url": "https://github.com/avatarmanz/VIctory-7900XTX",
+   "stars": 1897,
+   "forks": 618,
+   "desc": "Goal: an Xbox Series title (your own dump) on PC as the Series X version at 4K with ray tracing, picture matching the Xbox first (textures, lighting), then 30+ fps. Porting, not emulating. RX 7900 XTX first. No game files.",
+   "pushedAt": "2026-11-27T01:11:22Z",
+   "lang": "Rust",
+   "query": "victory language:rust",
+   "gpu": [
+    "AMD"
+   ]
+  },
+  {
+   "repo": "ZigZagBoi1/ScarlettPort",
+   "url": "https://github.com/ZigZagBoi1/ScarlettPort",
+   "stars": 874,
+   "forks": 89,
+   "desc": "Native PC port layer for an Xbox Series X|S title: the game's x64 code runs on your CPU and its RDNA2 GPU code is recompiled for your graphics card. Bring your own files.",
+   "pushedAt": "2026-11-27T09:30:26Z",
+   "lang": "Rust",
+   "query": "victory language:rust",
+   "gpu": []
+  },
+  {
+   "repo": "LooperSalty/AnyXboxX",
+   "url": "https://github.com/LooperSalty/AnyXboxX",
+   "stars": 470,
+   "forks": 87,
+   "desc": "AnyXboxX — prototype d'émulateur Xbox Series X (HLE du GDK sur Unicorn)",
+   "pushedAt": "2026-11-27T02:51:06Z",
+   "lang": "Rust",
+   "query": "victory language:rust",
+   "gpu": []
+  },
+  {
+   "repo": "trustno1-coder/VIctory-NVIDIA",
+   "url": "https://github.com/trustno1-coder/VIctory-NVIDIA",
+   "stars": 290,
+   "forks": 111,
+   "desc": "VIctory (Xbox Series compatibility layer) tuned for NVIDIA RTX cards: Series X at 2560x1440 with DLSS, about 26-30 fps on an RTX 5070, DLSS frame generation 2x-6x, an F1 settings menu and F3 stats panel, open water without dark blocks. Built on many repos combined into one. No game files or NVIDIA files included.",
+   "pushedAt": "2026-11-27T09:52:13Z",
+   "lang": "Rust",
+   "query": "victory language:rust",
+   "gpu": [
+    "NVIDIA"
+   ]
+  },
+  {
+   "repo": "pragyaangaur/VIctory-macOS",
+   "url": "https://github.com/pragyaangaur/VIctory-macOS",
+   "stars": 250,
+   "forks": 75,
+   "desc": "Attempting to run GTA VI on macOS.",
+   "pushedAt": "2026-11-27T09:55:46Z",
+   "lang": "Rust",
+   "query": "victory language:rust",
+   "gpu": []
+  },
+  {
+   "repo": "TaynanGT/Vice-Tay",
+   "url": "https://github.com/TaynanGT/Vice-Tay",
+   "stars": 248,
+   "forks": 92,
+   "desc": "VIctory tuned and fixed for an RTX 4090: runs the Xbox Series title from your own files. Built on Marvisak/VIctory and its forks; everyone is credited in the README and docs/credits.md.",
+   "pushedAt": "2026-11-27T10:54:53Z",
+   "lang": "Rust",
+   "query": "victory language:rust",
+   "gpu": [
+    "NVIDIA"
+   ]
+  },
+  {
+   "repo": "rorodev6/victory-nvidia-megafork",
+   "url": "https://github.com/rorodev6/victory-nvidia-megafork",
+   "stars": 154,
+   "forks": 35,
+   "desc": "NVIDIA experimental development line for Victory Megafork",
+   "pushedAt": "2026-11-26T21:49:12Z",
+   "lang": "Rust",
+   "query": "victory language:rust",
+   "gpu": [
+    "NVIDIA"
+   ]
+  }
+ ],
+ "errors": []
+}
